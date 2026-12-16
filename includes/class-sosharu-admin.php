@@ -153,6 +153,9 @@ class Sosharu_Admin {
         foreach ( $platforms[ $section ]['fields'] as $field => $def ) {
             if ( ! isset( $_POST[ $field ] ) ) continue;
 
+            if ( 'secret' === $def['type'] && Sosharu_Secrets::handles( $field ) ) {
+                continue; // read from the secrets file, never stored
+            }
             if ( 'secret' === $def['type'] ) {
                 // Credentials: an empty field keeps the stored value. No text sanitizing: secrets must stay exact.
                 $value = trim( (string) wp_unslash( $_POST[ $field ] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
@@ -353,6 +356,56 @@ class Sosharu_Admin {
         return $date ? wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $date->getTimestamp() ) : '–';
     }
 
+    /** First problem of the secrets file as one sentence. */
+    private static function secrets_problem( array $s ): string {
+        if ( '' !== $s['error'] ) return $s['error'];
+        if ( 'invalid' === $s['key'] ) return __( 'encryption_key is not a base64 encoded 32-byte key.', 'sosharumedia' );
+        if ( $s['inside_wp'] ) return __( 'The file lies inside the WordPress directory. Move it outside the web root.', 'sosharumedia' );
+        if ( $s['world_readable'] ) return __( 'The file is readable for all users of the server. Allow only the web server user to read it.', 'sosharumedia' );
+        return '';
+    }
+
+    private static function secrets_card() {
+        $s     = Sosharu_Secrets::status();
+        $names = array();
+        foreach ( Sosharu_Settings::platforms() as $p ) {
+            foreach ( $p['fields'] as $field => $def ) {
+                $names[ $field ] = $p['name'] . ': ' . $def['label'];
+            }
+        }
+        ?>
+        <div class="ssm-card ssm-span-3">
+            <h3><?php esc_html_e( 'Secrets file', 'sosharumedia' ); ?></h3>
+            <?php if ( ! $s['active'] ) : ?>
+                <p class="ssm-switch-desc"><?php esc_html_e( 'Credentials are stored encrypted in the database (key from the salts in wp-config.php). With a secrets file they are not stored in the database at all: define the path in wp-config.php and put the file outside the web root, readable only by the web server user.', 'sosharumedia' ); ?></p>
+                <div class="ssm-code-list">
+                    <div><code>define( 'SOSHARU_SECRETS_FILE', '/path/outside/webroot/sosharumedia-secrets.json' );</code></div>
+                    <div><code>wp sosharu secrets-template --with-current &gt; /path/outside/webroot/sosharumedia-secrets.json</code> <span><?php esc_html_e( 'template with the stored credentials and a new encryption key', 'sosharumedia' ); ?></span></div>
+                </div>
+                <div class="ssm-mini-text"><?php esc_html_e( 'The access tokens of Facebook, Instagram and Threads are renewed by the plugin and stay in the database. With "encryption_key" in the file they are encrypted with that key, so the database and wp-config.php alone are not enough to read them.', 'sosharumedia' ); ?></div>
+            <?php else : ?>
+                <?php
+                self::kv( __( 'File', 'sosharumedia' ), $s['path'] );
+                if ( '' !== self::secrets_problem( $s ) ) {
+                    echo '<div class="ssm-note ssm-note-warn">' . esc_html( self::secrets_problem( $s ) ) . '</div>';
+                }
+                if ( '' === $s['error'] ) {
+                    self::kv( __( 'Encryption key for the Meta tokens', 'sosharumedia' ), 'ok' === $s['key'] ? __( 'Set', 'sosharumedia' ) : ( 'invalid' === $s['key'] ? __( 'Invalid', 'sosharumedia' ) : __( 'None (salts are used)', 'sosharumedia' ) ), 'ok' === $s['key'] ? 'good' : 'bad' );
+                    /* translators: 1: credentials in the file, 2: all credentials */
+                    self::kv( __( 'Credentials in the file', 'sosharumedia' ), sprintf( __( '%1$d of %2$d', 'sosharumedia' ), count( $s['set'] ), count( $s['set'] ) + count( $s['missing'] ) ) );
+                }
+                $left = Sosharu_Secrets::leftovers();
+                if ( $left ) {
+                    echo '<div class="ssm-note ssm-note-warn">' . esc_html( __( 'Still in the database, but missing in the file (not used):', 'sosharumedia' ) . ' ' . implode( ', ', array_map( static fn( $f ) => $names[ $f ] ?? $f, $left ) ) ) . '</div>';
+                }
+                ?>
+                <div class="ssm-mini-text"><?php esc_html_e( 'Fixed credentials are read only from the file and cannot be changed here. Values that the file provides are removed from the database. Changing or removing encryption_key makes the stored Meta tokens unreadable: connect Facebook, Instagram and Threads again afterwards.', 'sosharumedia' ); ?></div>
+                <div class="ssm-code-list"><div><code>wp sosharu secrets-check</code> <span><?php esc_html_e( 'check the file', 'sosharumedia' ); ?></span></div></div>
+            <?php endif; ?>
+        </div>
+        <?php
+    }
+
     private static function status_label( string $status ): string {
         return match ( $status ) {
             'pending'    => __( 'Waiting', 'sosharumedia' ),
@@ -469,6 +522,13 @@ class Sosharu_Admin {
         if ( $expired ) {
             $recs[] = array( 'level' => 'important', 'title' => __( 'A Meta token has expired', 'sosharumedia' ), 'desc' => implode( ', ', array_map( 'ucfirst', $expired ) ), 'url' => self::url( 'meta' ), 'action' => __( 'Reconnect', 'sosharumedia' ) );
         }
+        $secrets = Sosharu_Secrets::status();
+        if ( $secrets['active'] && ( '' !== $secrets['error'] || 'invalid' === $secrets['key'] || $secrets['inside_wp'] || $secrets['world_readable'] ) ) {
+            $recs[] = array( 'level' => 'important', 'title' => __( 'Problem with the secrets file', 'sosharumedia' ), 'desc' => self::secrets_problem( $secrets ), 'url' => self::url( 'settings' ), 'action' => __( 'Details', 'sosharumedia' ) );
+        }
+        if ( Sosharu_Secrets::leftovers() ) {
+            $recs[] = array( 'level' => 'recommended', 'title' => __( 'Credentials left in the database', 'sosharumedia' ), 'desc' => __( 'They are missing in the secrets file and are not used. Add them to the file or remove them.', 'sosharumedia' ), 'url' => self::url( 'settings' ), 'action' => __( 'Details', 'sosharumedia' ) );
+        }
         if ( $simulate ) {
             $recs[] = array( 'level' => 'recommended', 'title' => __( 'Simulation mode is on', 'sosharumedia' ), 'desc' => __( 'Jobs are marked as simulated, nothing is posted.', 'sosharumedia' ), 'url' => self::url( 'settings' ), 'action' => __( 'Settings', 'sosharumedia' ) );
         }
@@ -481,6 +541,9 @@ class Sosharu_Admin {
                 'url'    => self::url( 'queue', array( 'status' => 'failed' ) ),
                 'action' => __( 'Queue', 'sosharumedia' ),
             );
+        }
+        if ( ! $secrets['active'] ) {
+            $recs[] = array( 'level' => 'optional', 'title' => __( 'Credentials are stored in the database', 'sosharumedia' ), 'desc' => __( 'Encrypted, but a secrets file outside the web root keeps them out of the database entirely.', 'sosharumedia' ), 'url' => self::url( 'settings' ), 'action' => __( 'Secrets file', 'sosharumedia' ) );
         }
         if ( Sosharu_Settings::get( 'cron_enabled' ) !== '1' && ! get_option( 'sosharu_last_run' ) ) {
             $recs[] = array( 'level' => 'optional', 'title' => __( 'The queue has never run', 'sosharumedia' ), 'desc' => __( 'Switch on the WP-Cron runner, or use WP-CLI.', 'sosharumedia' ), 'url' => self::url( 'settings' ), 'action' => __( 'Automation', 'sosharumedia' ) );
@@ -796,16 +859,19 @@ class Sosharu_Admin {
                 <?php foreach ( $p['fields'] as $field => $def ) : ?>
                     <?php
                     $id = 'ssm-' . $field;
+                    $in_file = Sosharu_Secrets::handles( $field );
                     if ( 'secret' === $def['type'] ) {
                         $stored = Sosharu_Settings::has_secret( $field );
-                        $any    = $any || $stored;
+                        $any    = $any || ( $stored && ! $in_file );
                     } else {
                         $value = (string) Sosharu_Settings::get( $field );
                         $any   = $any || '' !== $value;
                     }
                     ?>
                     <label class="ssm-field-label" for="<?php echo esc_attr( $id ); ?>"><?php echo esc_html( $def['label'] ); ?></label>
-                    <?php if ( 'secret' === $def['type'] ) : ?>
+                    <?php if ( 'secret' === $def['type'] && $in_file ) : ?>
+                        <input type="text" class="ssm-form-input ssm-from-file" id="<?php echo esc_attr( $id ); ?>" value="" disabled placeholder="<?php echo $stored ? esc_attr__( 'From the secrets file', 'sosharumedia' ) : esc_attr__( 'Missing in the secrets file', 'sosharumedia' ); ?>">
+                    <?php elseif ( 'secret' === $def['type'] ) : ?>
                         <input type="password" class="ssm-form-input" id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $field ); ?>" value="" autocomplete="new-password" placeholder="<?php echo $stored ? esc_attr__( 'Stored — leave empty to keep', 'sosharumedia' ) : ''; ?>">
                     <?php else : ?>
                         <input type="<?php echo 'url' === $def['type'] ? 'url' : 'text'; ?>" class="ssm-form-input" id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $field ); ?>" value="<?php echo esc_attr( $value ); ?>" placeholder="<?php echo esc_attr( $def['placeholder'] ?? '' ); ?>">
@@ -979,6 +1045,7 @@ class Sosharu_Admin {
                 <h3><?php esc_html_e( 'Mode', 'sosharumedia' ); ?></h3>
                 <?php self::toggle( 'debug_mode', Sosharu_Settings::get( 'debug_mode' ) === '1', __( 'Simulation mode', 'sosharumedia' ), __( 'Jobs are processed and marked as simulated, but nothing is sent to the platforms.', 'sosharumedia' ) ); ?>
             </div>
+            <?php self::secrets_card(); ?>
             <div class="ssm-card ssm-span-3">
                 <h3><?php esc_html_e( 'WP-CLI', 'sosharumedia' ); ?></h3>
                 <p class="ssm-switch-desc"><?php esc_html_e( 'On large sites a system cron job is more reliable than WP-Cron. WP-CLI waits 5 seconds between two jobs and 60 seconds after Instagram.', 'sosharumedia' ); ?></p>
@@ -990,6 +1057,8 @@ class Sosharu_Admin {
                     <div><code>wp sosharu retry &lt;id&gt;</code> <span><?php esc_html_e( 'try a failed job again', 'sosharumedia' ); ?></span></div>
                     <div><code>wp sosharu clear pending|finished</code> <span><?php esc_html_e( 'delete jobs', 'sosharumedia' ); ?></span></div>
                     <div><code>wp sosharu check-tokens</code> <span><?php esc_html_e( 'check and renew the Meta tokens', 'sosharumedia' ); ?></span></div>
+                    <div><code>wp sosharu secrets-template [--with-current]</code> <span><?php esc_html_e( 'template for the secrets file', 'sosharumedia' ); ?></span></div>
+                    <div><code>wp sosharu secrets-check</code> <span><?php esc_html_e( 'check the file', 'sosharumedia' ); ?></span></div>
                 </div>
             </div>
         </div>
@@ -1053,6 +1122,7 @@ class Sosharu_Admin {
                 self::kv( __( 'Queue table', 'sosharumedia' ), Sosharu_Queue::table() );
                 self::kv( __( 'Jobs in the table', 'sosharumedia' ), number_format_i18n( Sosharu_Queue::total() ) );
                 self::kv( __( 'Encryption (AES-256-GCM)', 'sosharumedia' ), Sosharu_Crypto::available() ? __( 'Available', 'sosharumedia' ) : __( 'Not available', 'sosharumedia' ), Sosharu_Crypto::available() ? 'good' : 'bad' );
+                self::kv( __( 'Secrets file', 'sosharumedia' ), Sosharu_Secrets::active() ? ( '' === self::secrets_problem( Sosharu_Secrets::status() ) ? __( 'Active', 'sosharumedia' ) : __( 'Problem', 'sosharumedia' ) ) : __( 'Not used', 'sosharumedia' ), Sosharu_Secrets::active() ? ( '' === self::secrets_problem( Sosharu_Secrets::status() ) ? 'good' : 'bad' ) : '' );
                 self::kv( __( 'Hydro Shortlinks', 'sosharumedia' ), function_exists( 'hydro_create_or_get_shortlink' ) ? __( 'Found', 'sosharumedia' ) : __( 'Not installed (permalinks are shared)', 'sosharumedia' ) );
                 self::kv( __( 'Video source', 'sosharumedia' ), $video_fn ? __( 'Theme function', 'sosharumedia' ) : __( 'YouTube link in the post content', 'sosharumedia' ) );
                 self::kv( __( 'Post types', 'sosharumedia' ), implode( ', ', Sosharu_Settings::post_types() ) );

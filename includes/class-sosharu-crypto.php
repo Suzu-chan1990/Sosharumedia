@@ -4,15 +4,16 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 /**
  * Encrypts API credentials before they are stored in the database.
  *
- * Format: "sosharu:enc:v1:" + base64( 12-byte IV . 16-byte tag . AES-256-GCM ciphertext ).
- * The key is derived from the salts in wp-config.php, so a copied database alone
- * does not reveal the credentials. Changing the salts makes stored values unreadable.
- *
- * The format and the key derivation are the same as in 1.0.x: existing values stay readable.
+ * Format: prefix + base64( 12-byte IV . 16-byte tag . AES-256-GCM ciphertext ).
+ *  - "sosharu:enc:v2:" key = "encryption_key" from the secrets file (SOSHARU_SECRETS_FILE)
+ *  - "sosharu:enc:v1:" key derived from the salts in wp-config.php (same as 1.0.x)
+ * A copied database alone does not reveal the credentials. Changing the salts or the
+ * file key makes the values encrypted with it unreadable.
  */
 class Sosharu_Crypto {
 
-    const PREFIX = 'sosharu:enc:v1:';
+    const PREFIX    = 'sosharu:enc:v1:';
+    const PREFIX_V2 = 'sosharu:enc:v2:';
 
     /** 256-bit raw key from all salts defined in wp-config.php. */
     private static function key(): string {
@@ -33,7 +34,7 @@ class Sosharu_Crypto {
     }
 
     public static function is_encrypted( $value ): bool {
-        return is_string( $value ) && str_starts_with( $value, self::PREFIX );
+        return is_string( $value ) && ( str_starts_with( $value, self::PREFIX ) || str_starts_with( $value, self::PREFIX_V2 ) );
     }
 
     /**
@@ -44,12 +45,14 @@ class Sosharu_Crypto {
         $plaintext = trim( $plaintext );
         if ( $plaintext === '' || self::is_encrypted( $plaintext ) || ! self::available() ) return $plaintext;
 
-        $iv     = random_bytes( 12 );
-        $tag    = '';
-        $cipher = openssl_encrypt( $plaintext, 'aes-256-gcm', self::key(), OPENSSL_RAW_DATA, $iv, $tag );
+        // With a key in the secrets file, the database plus wp-config.php are not enough to decrypt.
+        $file_key = Sosharu_Secrets::key();
+        $iv       = random_bytes( 12 );
+        $tag      = '';
+        $cipher   = openssl_encrypt( $plaintext, 'aes-256-gcm', $file_key !== '' ? $file_key : self::key(), OPENSSL_RAW_DATA, $iv, $tag );
         if ( false === $cipher || $tag === '' ) return $plaintext;
 
-        return self::PREFIX . base64_encode( $iv . $tag . $cipher );
+        return ( $file_key !== '' ? self::PREFIX_V2 : self::PREFIX ) . base64_encode( $iv . $tag . $cipher );
     }
 
     /**
@@ -67,6 +70,14 @@ class Sosharu_Crypto {
     }
 
     private static function decrypt_once( string $value ): string {
+        if ( str_starts_with( $value, self::PREFIX_V2 ) ) {
+            $key = Sosharu_Secrets::key();
+            $raw = base64_decode( substr( $value, strlen( self::PREFIX_V2 ) ), true );
+            if ( $key === '' || false === $raw || strlen( $raw ) < 29 ) return '';
+            $plain = openssl_decrypt( substr( $raw, 28 ), 'aes-256-gcm', $key, OPENSSL_RAW_DATA, substr( $raw, 0, 12 ), substr( $raw, 12, 16 ) );
+            return is_string( $plain ) ? $plain : '';
+        }
+
         $raw = base64_decode( substr( $value, strlen( self::PREFIX ) ), true );
         if ( false === $raw ) return '';
 

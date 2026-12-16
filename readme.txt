@@ -4,7 +4,7 @@ Tags: social media, auto post, bluesky, mastodon, threads
 Requires at least: 7.2
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -39,6 +39,8 @@ It was built for video sites: when a post contains a YouTube video, the YouTube 
 
 All credentials are stored encrypted (AES-256-GCM), bound to the salts in wp-config.php. Password fields are never sent back to the browser. Tokens, passwords and other secrets are removed from the queue log.
 
+Optionally, credentials can be kept out of the database entirely: with `SOSHARU_SECRETS_FILE` in wp-config.php, app secrets, passwords, API keys, the Discord webhook and the Telegram bot token are read only from a JSON file outside the web root (see FAQ).
+
 = WP-CLI =
 
 * `wp sosharu run [--all] [--force]` – send due jobs (5 seconds pause between jobs, 60 seconds after Instagram)
@@ -46,6 +48,8 @@ All credentials are stored encrypted (AES-256-GCM), bound to the salts in wp-con
 * `wp sosharu retry <id>` – try a failed job again
 * `wp sosharu clear pending|finished` – delete jobs
 * `wp sosharu check-tokens` – check and renew the Meta tokens
+* `wp sosharu secrets-template [--with-current]` – template for the secrets file
+* `wp sosharu secrets-check` – check the secrets file
 
 == External services ==
 
@@ -149,11 +153,24 @@ In the editor, per platform and post. The default texts can be changed with the 
 
 WP-Cron needs visits. For reliable timing use a system cron job: `wp sosharu run --all`.
 
+= Can I keep the credentials out of the database? =
+
+Yes. Create the file with `wp sosharu secrets-template --with-current > /path/outside/webroot/sosharumedia-secrets.json` (it contains the stored credentials and a new encryption key), make it readable only for the web server user and add to wp-config.php:
+
+`define( 'SOSHARU_SECRETS_FILE', '/path/outside/webroot/sosharumedia-secrets.json' );`
+
+From then on, all fixed credentials are read only from the file, the copies in the database are removed and the fields in the admin screen are locked. The plugin never writes the file. The access tokens of Facebook, Instagram and Threads are renewed by the plugin and stay in the database; with `encryption_key` in the file they are encrypted with that key instead of the wp-config.php salts. Changing or removing the key makes these tokens unreadable: connect the three accounts again. `wp sosharu secrets-check` shows missing values and warns when the file lies inside the WordPress directory or can be read by every user.
+
 = What happens to my credentials when I uninstall the plugin? =
 
 Uninstalling (deleting) the plugin removes the queue table, all settings and credentials, and the share settings of your posts.
 
 == Changelog ==
+
+= 1.1.1 =
+* New: optional secrets file outside the database (`SOSHARU_SECRETS_FILE`): fixed credentials are read only from the file and removed from the database; the Meta tokens are encrypted with the key from the file.
+* New: WP-CLI `secrets-template` and `secrets-check`; status and warnings in the admin screen.
+* Changed: minimum PHP version is 8.2.
 
 = 1.1.0 =
 * New: admin screen rebuilt as a dashboard with status, recommendations, metrics, channel overview, token check, recent activity and section tiles; all settings save instantly.
@@ -178,6 +195,9 @@ Uninstalling (deleting) the plugin removes the queue table, all settings and cre
 * Fixed: Facebook/Threads tokens refreshed by the publisher were stored in the wrong place.
 
 == Upgrade Notice ==
+
+= 1.1.1 =
+Optional secrets file outside the database. Nothing changes until SOSHARU_SECRETS_FILE is defined.
 
 = 1.1.0 =
 New admin screen. Existing settings, credentials and the queue are kept; the queue table is renamed automatically.

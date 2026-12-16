@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.1.1]
+
+### Added
+- **Secrets file** (`SOSHARU_SECRETS_FILE` in wp-config.php): app secrets, passwords, API keys, Discord webhook and Telegram bot token are read only from a JSON file outside the web root and removed from the database. The admin fields are locked while the file is used.
+- `encryption_key` in the file encrypts the Facebook, Instagram and Threads tokens (which stay in the database because they are renewed) instead of the wp-config.php salts.
+- WP-CLI: `wp sosharu secrets-template [--with-current]` and `wp sosharu secrets-check`.
+- Status of the secrets file in Settings and System, warnings on the dashboard (file not readable, invalid key, file inside WordPress, readable for every user, credentials left in the database).
+
+### Changed
+- Minimum PHP version is 8.2.
+
 ## [1.1.0]
 
 ### Added

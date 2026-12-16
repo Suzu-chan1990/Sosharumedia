@@ -16,6 +16,7 @@ When a post is published with **Share on social media** ticked, one job per acti
 - [Texts](#texts)
 - [WP-CLI](#wp-cli)
 - [Filters and actions](#filters-and-actions)
+- [Secrets file](#secrets-file)
 - [Data storage](#data-storage)
 - [Updating from 1.0.x](#updating-from-10x)
 - [Uninstall](#uninstall)
@@ -105,6 +106,8 @@ wp sosharu status                  # jobs per status, channels, mode
 wp sosharu retry <id>              # queue a failed job again
 wp sosharu clear pending|finished  # delete jobs
 wp sosharu check-tokens            # check and renew the Meta tokens
+wp sosharu secrets-template [--with-current]  # template for the secrets file
+wp sosharu secrets-check           # check the secrets file
 ```
 
 `--force` also sends jobs that are not due yet and ignores a held lock.
@@ -122,6 +125,55 @@ wp sosharu check-tokens            # check and renew the Meta tokens
 | `sosharu_published` (action) | After a job was sent or failed: `( $result, $job )` |
 
 The video ID comes from the theme function `jpop_get_turbo_video()` when it exists, otherwise from the first YouTube link in the post content. NicoNico posts (`_niconico_video_id`) get a Hydro short link of the NicoNico video.
+
+## Secrets file
+
+Without further setup, credentials are stored encrypted in the options table. To keep them out of the database entirely:
+
+1. Create the file outside the web root, readable only by the web server user:
+   ```
+   wp sosharu secrets-template --with-current > /path/outside/webroot/sosharumedia-secrets.json
+   chmod 600 /path/outside/webroot/sosharumedia-secrets.json
+   ```
+   `--with-current` fills in the credentials stored in the database. Without it, all values are empty.
+2. Add to `wp-config.php`:
+   ```php
+   define( 'SOSHARU_SECRETS_FILE', '/path/outside/webroot/sosharumedia-secrets.json' );
+   ```
+3. Check it: `wp sosharu secrets-check`
+
+The file is plain JSON:
+
+```json
+{
+    "encryption_key": "base64 of 32 random bytes",
+    "fb_app_secret": "",
+    "ig_app_secret": "",
+    "threads_app_secret": "",
+    "bluesky_password": "",
+    "mastodon_token": "",
+    "discord_webhook": "",
+    "telegram_bot_token": "",
+    "twitter_api_key": "",
+    "twitter_api_secret": "",
+    "twitter_access_token": "",
+    "twitter_access_secret": "",
+    "tiktok_access_token": "",
+    "pinterest_access_token": "",
+    "reddit_secret": "",
+    "reddit_pass": "",
+    "tumblr_token": ""
+}
+```
+
+While the constant is defined:
+
+- These credentials are read only from the file. The fields in the admin screen are locked. Values the file provides are deleted from the database on the next admin, cron or WP-CLI request. Values missing in the file are not used, and the admin screen lists them.
+- The Facebook, Instagram and Threads access tokens stay in the database, because the plugin renews them. With `encryption_key` they are encrypted with that key (`sosharu:enc:v2:`) instead of the `wp-config.php` salts, so a database dump plus `wp-config.php` is not enough to read them.
+- Changing or removing `encryption_key` makes these tokens unreadable. Connect the three accounts again afterwards.
+- The plugin never writes the file. The admin screen warns when it lies inside the WordPress directory or is readable for every user.
+
+Non-secret settings (app IDs, handles, URLs, chat ID, board ID, usernames) stay in the database.
 
 ## Data storage
 

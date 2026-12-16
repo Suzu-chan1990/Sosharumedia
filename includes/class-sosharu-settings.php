@@ -33,13 +33,17 @@ class Sosharu_Settings {
         update_option( 'sosharu_' . $key, $value, false );
     }
 
-    /** Decrypted credential ('' if not set or unreadable). */
+    /** Credential from the secrets file or the database (decrypted; '' if not set or unreadable). */
     public static function secret( string $key ): string {
+        if ( Sosharu_Secrets::handles( $key ) ) {
+            return Sosharu_Secrets::get( $key );
+        }
         return trim( Sosharu_Crypto::decrypt( get_option( 'sosharu_' . $key, '' ) ) );
     }
 
-    /** Stores a credential encrypted (an empty value removes it). */
+    /** Stores a credential encrypted (an empty value removes it). Credentials from the secrets file are never stored. */
     public static function set_secret( string $key, string $value ): void {
+        if ( Sosharu_Secrets::handles( $key ) ) return;
         $value = trim( $value );
         update_option( 'sosharu_' . $key, $value === '' ? '' : Sosharu_Crypto::encrypt( $value ), false );
     }

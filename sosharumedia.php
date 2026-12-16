@@ -3,7 +3,7 @@
  * Plugin Name:       Sōsharumedia
  * Plugin URI:        https://anime-mitsuketa.tokyo/
  * Description:       Shares new posts automatically on Facebook, Instagram, Threads, Bluesky, Mastodon, X, Discord, Telegram, TikTok, Pinterest, Reddit and Tumblr through a queue.
- * Version:           1.1.0
+ * Version:           1.1.1
  * Requires at least: 7.2
  * Requires PHP:      8.2
  * Author:            Saguya
@@ -18,7 +18,7 @@
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'SOSHARU_VERSION', '1.1.0' );
+define( 'SOSHARU_VERSION', '1.1.1' );
 define( 'SOSHARU_FILE', __FILE__ );
 define( 'SOSHARU_PATH', plugin_dir_path( __FILE__ ) );
 define( 'SOSHARU_URL', plugin_dir_url( __FILE__ ) );
@@ -28,6 +28,7 @@ const SOSHARU_DB_VERSION = 2;
 
 require_once SOSHARU_PATH . 'includes/class-sosharu-crypto.php';
 require_once SOSHARU_PATH . 'includes/class-sosharu-security.php';
+require_once SOSHARU_PATH . 'includes/class-sosharu-secrets.php';
 require_once SOSHARU_PATH . 'includes/class-sosharu-settings.php';
 require_once SOSHARU_PATH . 'includes/class-sosharu-queue.php';
 require_once SOSHARU_PATH . 'includes/class-sosharu-post.php';
@@ -61,6 +62,7 @@ final class Sosharu_Plugin {
         add_action( self::CRON_HOOK, array( __CLASS__, 'run_cron' ) );
         add_action( self::RUN_HOOK, array( __CLASS__, 'run_requested' ) );
         add_action( 'init', array( __CLASS__, 'sync_cron' ), 20 );
+        add_action( 'init', array( __CLASS__, 'sync_secrets' ), 21 );
 
         Sosharu_Metabox::init();
         Sosharu_OAuth::init();
@@ -112,6 +114,13 @@ final class Sosharu_Plugin {
             wp_schedule_event( time() + MINUTE_IN_SECONDS, 'sosharu_5min', self::CRON_HOOK );
         } elseif ( ! $enabled && $next ) {
             wp_clear_scheduled_hook( self::CRON_HOOK );
+        }
+    }
+
+    /** Applies a changed secrets file (admin, cron and WP-CLI only; frontend requests never read it here). */
+    public static function sync_secrets() {
+        if ( is_admin() || wp_doing_cron() || ( defined( 'WP_CLI' ) && WP_CLI ) ) {
+            Sosharu_Secrets::sync();
         }
     }
 

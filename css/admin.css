@@ -212,7 +212,7 @@ p.ssm-switch-desc, form > .ssm-switch-desc { margin-bottom: 10px; }
 .ssm-badges { display: flex; gap: 6px; align-items: center; }
 .ssm-badge.ssm-badge-warn { background: var(--ssm-warn); }
 .ssm-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.ssm-span-3.ssm-card, .ssm-card.ssm-redirect { margin-bottom: 16px; }
+.ssm-wrap > .ssm-card.ssm-span-3, .ssm-card.ssm-redirect { margin-bottom: 16px; }
 .ssm-platform h3 { display: flex; align-items: center; gap: 8px; color: var(--ssm-text); }
 .ssm-platform h3 .ssm-pill { margin-left: auto; text-transform: none; letter-spacing: 0; }
 .ssm-platform h3 .ssm-dot { width: 9px; height: 9px; background: var(--ssm-brand, var(--ssm-primary)); }
@@ -254,3 +254,5 @@ p.ssm-switch-desc, form > .ssm-switch-desc { margin-bottom: 10px; }
     .ssm-grid-2 { grid-template-columns: 1fr; }
 }
 .ssm-away-sub { margin: 18px 0 4px; padding-top: 14px; border-top: 1px solid var(--ssm-border); color: var(--ssm-muted); font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; }
+.ssm-wrap .ssm-form-input.ssm-from-file { background: #f1f5f9; color: var(--ssm-muted); cursor: not-allowed; }
+.ssm-wrap .ssm-form-input.ssm-from-file::placeholder { color: #0e7490; font-weight: 600; }
