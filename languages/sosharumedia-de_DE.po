@@ -1,0 +1,1046 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Sōsharumedia 1.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sosharumedia\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: de_DE\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: sosharumedia\n"
+
+#: includes/class-sosharu-admin.php:28 includes/class-sosharu-admin.php:78 includes/class-sosharu-admin.php:473
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: includes/class-sosharu-admin.php:41 includes/class-sosharu-admin.php:133 includes/class-sosharu-admin.php:184
+msgid "Saved"
+msgstr "Gespeichert"
+
+#: includes/class-sosharu-admin.php:42
+msgid "Error"
+msgstr "Fehler"
+
+#: includes/class-sosharu-admin.php:43
+msgid "Working…"
+msgstr "Bitte warten…"
+
+#: includes/class-sosharu-admin.php:44
+msgid "Copied"
+msgstr "Kopiert"
+
+#: includes/class-sosharu-admin.php:58 includes/class-sosharu-admin.php:453 includes/class-sosharu-admin.php:610 includes/class-sosharu-admin.php:618
+msgid "Channels"
+msgstr "Kanäle"
+
+#: includes/class-sosharu-admin.php:60
+msgid "Switch platforms on and off, credentials, Meta login"
+msgstr "Plattformen ein- und ausschalten, Zugangsdaten, Meta-Login"
+
+#: includes/class-sosharu-admin.php:62
+msgid "Overview"
+msgstr "Übersicht"
+
+#: includes/class-sosharu-admin.php:63 includes/class-sosharu-admin.php:740
+msgid "Meta"
+msgstr "Meta"
+
+#: includes/class-sosharu-admin.php:64 includes/class-sosharu-admin.php:741
+msgid "Microblogging"
+msgstr "Microblogging"
+
+#: includes/class-sosharu-admin.php:65 includes/class-sosharu-admin.php:742
+msgid "Visual"
+msgstr "Bilder"
+
+#: includes/class-sosharu-admin.php:66 includes/class-sosharu-admin.php:743
+msgid "Community"
+msgstr "Community"
+
+#: includes/class-sosharu-admin.php:70 includes/class-sosharu-admin.php:74 includes/class-sosharu-admin.php:482 includes/class-sosharu-admin.php:565
+msgid "Queue"
+msgstr "Warteschlange"
+
+#: includes/class-sosharu-admin.php:72
+msgid "Waiting, sent and failed posts, new attempts"
+msgstr "Wartende, gesendete und fehlgeschlagene Beiträge, neue Versuche"
+
+#: includes/class-sosharu-admin.php:80
+msgid "Automation, simulation mode, queue runner"
+msgstr "Automatisierung, Simulationsmodus, Abarbeitung der Warteschlange"
+
+#: includes/class-sosharu-admin.php:82 includes/class-sosharu-admin.php:466 includes/class-sosharu-admin.php:486
+msgid "Automation"
+msgstr "Automatisierung"
+
+#: includes/class-sosharu-admin.php:86
+msgid "Tools"
+msgstr "Werkzeuge"
+
+#: includes/class-sosharu-admin.php:88
+msgid "Test message, system information"
+msgstr "Testnachricht, Systeminformationen"
+
+#: includes/class-sosharu-admin.php:90 includes/class-sosharu-admin.php:1008
+msgid "Quick test"
+msgstr "Schnelltest"
+
+#: includes/class-sosharu-admin.php:91
+msgid "System"
+msgstr "System"
+
+#: includes/class-sosharu-admin.php:109
+msgid "You are not allowed to do this."
+msgstr "Dazu hast du keine Berechtigung."
+
+#: includes/class-sosharu-admin.php:130
+msgid "Unknown setting."
+msgstr "Unbekannte Einstellung."
+
+#: includes/class-sosharu-admin.php:149
+msgid "Unknown form."
+msgstr "Unbekanntes Formular."
+
+#: includes/class-sosharu-admin.php:194 includes/class-sosharu-admin.php:273 includes/class-sosharu-publisher.php:42
+msgid "Unknown platform."
+msgstr "Unbekannte Plattform."
+
+#: includes/class-sosharu-admin.php:197
+msgid "Post not found."
+msgstr "Beitrag nicht gefunden."
+
+#: includes/class-sosharu-admin.php:200
+msgid "Please enter a message."
+msgstr "Bitte gib eine Nachricht ein."
+
+#: includes/class-sosharu-admin.php:208
+msgid "Sent to %s."
+msgstr "An %s gesendet."
+
+#: includes/class-sosharu-admin.php:222
+msgid "The queue is being processed right now."
+msgstr "Die Warteschlange wird gerade abgearbeitet."
+
+#: includes/class-sosharu-admin.php:228
+msgid "The queue runs in the background now (up to 10 jobs)."
+msgstr "Die Warteschlange läuft jetzt im Hintergrund (bis zu 10 Aufträge)."
+
+#: includes/class-sosharu-admin.php:245
+msgid "The job is queued again."
+msgstr "Der Auftrag steht wieder in der Warteschlange."
+
+#: includes/class-sosharu-admin.php:247
+msgid "The job cannot be retried."
+msgstr "Der Auftrag kann nicht erneut versucht werden."
+
+#: includes/class-sosharu-admin.php:252
+msgid "Job deleted."
+msgstr "Auftrag gelöscht."
+
+#: includes/class-sosharu-admin.php:254
+msgid "Job not found."
+msgstr "Auftrag nicht gefunden."
+
+#: includes/class-sosharu-admin.php:259
+msgid "Tokens checked."
+msgstr "Tokens geprüft."
+
+#: includes/class-sosharu-admin.php:267
+msgid "Pages loaded."
+msgstr "Seiten geladen."
+
+#: includes/class-sosharu-admin.php:290
+msgid "%s: credentials removed."
+msgstr "%s: Zugangsdaten entfernt."
+
+#: includes/class-sosharu-admin.php:294
+msgid "Unknown action."
+msgstr "Unbekannte Aktion."
+
+#: includes/class-sosharu-admin.php:358 includes/class-sosharu-admin.php:571 includes/class-sosharu-admin.php:595 includes/class-sosharu-admin.php:927
+msgid "Waiting"
+msgstr "Wartend"
+
+#: includes/class-sosharu-admin.php:359
+msgid "Sending"
+msgstr "Wird gesendet"
+
+#: includes/class-sosharu-admin.php:360 includes/class-sosharu-admin.php:600 includes/class-sosharu-admin.php:928
+msgid "Sent"
+msgstr "Gesendet"
+
+#: includes/class-sosharu-admin.php:361 includes/class-sosharu-admin.php:929
+msgid "Simulated"
+msgstr "Simuliert"
+
+#: includes/class-sosharu-admin.php:362 includes/class-sosharu-admin.php:605 includes/class-sosharu-admin.php:930
+msgid "Failed"
+msgstr "Fehlgeschlagen"
+
+#: includes/class-sosharu-admin.php:400 includes/class-sosharu-admin.php:498
+msgid "Simulation"
+msgstr "Simulation"
+
+#: includes/class-sosharu-admin.php:410
+msgid "Dashboard"
+msgstr "Dashboard"
+
+#: includes/class-sosharu-admin.php:453
+msgid "No channel is active"
+msgstr "Kein Kanal ist aktiv"
+
+#: includes/class-sosharu-admin.php:453
+msgid "Switch on at least one platform, otherwise nothing is shared."
+msgstr "Schalte mindestens eine Plattform ein, sonst wird nichts geteilt."
+
+#: includes/class-sosharu-admin.php:457
+msgid "Credentials are missing"
+msgstr "Zugangsdaten fehlen"
+
+#: includes/class-sosharu-admin.php:457 includes/class-sosharu-admin.php:758
+msgid "Set up"
+msgstr "Einrichten"
+
+#: includes/class-sosharu-admin.php:464
+msgid "Nothing processes the queue. Switch on the WP-Cron runner or run \"wp sosharu run\" from a system cron job."
+msgstr "Nichts arbeitet die Warteschlange ab. Schalte die Abarbeitung per WP-Cron ein oder starte „wp sosharu run“ über einen System-Cronjob."
+
+#: includes/class-sosharu-admin.php:470
+msgid "A Meta token has expired"
+msgstr "Ein Meta-Token ist abgelaufen"
+
+#: includes/class-sosharu-admin.php:470
+msgid "Reconnect"
+msgstr "Neu verbinden"
+
+#: includes/class-sosharu-admin.php:473
+msgid "Simulation mode is on"
+msgstr "Der Simulationsmodus ist aktiv"
+
+#: includes/class-sosharu-admin.php:473
+msgid "Jobs are marked as simulated, nothing is posted."
+msgstr "Aufträge werden als simuliert markiert, es wird nichts gepostet."
+
+#: includes/class-sosharu-admin.php:480
+msgid "Check the error message and try again."
+msgstr "Prüfe die Fehlermeldung und versuche es erneut."
+
+#: includes/class-sosharu-admin.php:486
+msgid "The queue has never run"
+msgstr "Die Warteschlange lief noch nie"
+
+#: includes/class-sosharu-admin.php:486
+msgid "Switch on the WP-Cron runner, or use WP-CLI."
+msgstr "Schalte die Abarbeitung per WP-Cron ein oder nutze WP-CLI."
+
+#: includes/class-sosharu-admin.php:490 includes/class-sosharu-admin.php:627 includes/class-sosharu-admin.php:791
+msgid "Not set up"
+msgstr "Nicht eingerichtet"
+
+#: includes/class-sosharu-admin.php:491
+msgid "Choose the platforms to share new posts on."
+msgstr "Wähle die Plattformen, auf denen neue Beiträge geteilt werden."
+
+#: includes/class-sosharu-admin.php:494
+msgid "Needs attention"
+msgstr "Braucht Aufmerksamkeit"
+
+#: includes/class-sosharu-admin.php:495
+msgid "Posts are queued, but some of them cannot be sent."
+msgstr "Beiträge stehen in der Warteschlange, aber einige können nicht gesendet werden."
+
+#: includes/class-sosharu-admin.php:499
+msgid "Everything runs, but nothing is posted."
+msgstr "Alles läuft, aber es wird nichts gepostet."
+
+#: includes/class-sosharu-admin.php:502
+msgid "Live"
+msgstr "Live"
+
+#: includes/class-sosharu-admin.php:503
+msgid "New posts are shared on the active channels."
+msgstr "Neue Beiträge werden auf den aktiven Kanälen geteilt."
+
+#: includes/class-sosharu-admin.php:521
+msgid "Sharing status"
+msgstr "Status"
+
+#: includes/class-sosharu-admin.php:524
+msgid "success"
+msgstr "Erfolg"
+
+#: includes/class-sosharu-admin.php:532
+msgid "%1$d / %2$d channels"
+msgstr "%1$d / %2$d Kanäle"
+
+#: includes/class-sosharu-admin.php:533
+msgid "WP-Cron runner on"
+msgstr "WP-Cron-Abarbeitung an"
+
+#: includes/class-sosharu-admin.php:533
+msgid "WP-Cron runner off"
+msgstr "WP-Cron-Abarbeitung aus"
+
+#: includes/class-sosharu-admin.php:534
+msgid "Hydro short links"
+msgstr "Hydro-Kurzlinks"
+
+#: includes/class-sosharu-admin.php:534
+msgid "Permalinks"
+msgstr "Permalinks"
+
+#: includes/class-sosharu-admin.php:538
+msgid "Recommended actions"
+msgstr "Empfohlene Schritte"
+
+#: includes/class-sosharu-admin.php:542
+msgid "Nothing to do. Everything runs."
+msgstr "Nichts zu tun. Alles läuft."
+
+#: includes/class-sosharu-admin.php:550
+msgid "Important"
+msgstr "Wichtig"
+
+#: includes/class-sosharu-admin.php:550
+msgid "Optional"
+msgstr "Optional"
+
+#: includes/class-sosharu-admin.php:550
+msgid "Recommended"
+msgstr "Empfohlen"
+
+#: includes/class-sosharu-admin.php:566
+msgid "Published posts wait here until they are sent, platform by platform."
+msgstr "Veröffentlichte Beiträge warten hier, bis sie Plattform für Plattform gesendet sind."
+
+#: includes/class-sosharu-admin.php:568
+msgid "Open"
+msgstr "Öffnen"
+
+#: includes/class-sosharu-admin.php:572
+msgid "Next job due"
+msgstr "Nächster Auftrag fällig"
+
+#: includes/class-sosharu-admin.php:573 includes/class-sosharu-admin.php:1067
+msgid "Last run"
+msgstr "Letzter Lauf"
+
+#: includes/class-sosharu-admin.php:575 includes/class-sosharu-admin.php:1062
+msgid "Runner"
+msgstr "Abarbeitung"
+
+#: includes/class-sosharu-admin.php:575
+msgid "Running"
+msgstr "Läuft gerade"
+
+#: includes/class-sosharu-admin.php:575
+msgid "WP-Cron, every 5 minutes"
+msgstr "WP-Cron, alle 5 Minuten"
+
+#: includes/class-sosharu-admin.php:575
+msgid "WP-CLI / manual"
+msgstr "WP-CLI / manuell"
+
+#: includes/class-sosharu-admin.php:578 includes/class-sosharu-admin.php:941
+msgid "Run queue now"
+msgstr "Warteschlange jetzt abarbeiten"
+
+#: includes/class-sosharu-admin.php:583
+msgid "Sent per platform"
+msgstr "Gesendet pro Plattform"
+
+#: includes/class-sosharu-admin.php:597
+msgid "Jobs in the queue"
+msgstr "Aufträge in der Warteschlange"
+
+#: includes/class-sosharu-admin.php:602
+msgid "%s simulated"
+msgstr "%s simuliert"
+
+#: includes/class-sosharu-admin.php:607
+msgid "After three attempts"
+msgstr "Nach drei Versuchen"
+
+#: includes/class-sosharu-admin.php:612
+msgid "Active platforms"
+msgstr "Aktive Plattformen"
+
+#: includes/class-sosharu-admin.php:627
+msgid "Active"
+msgstr "Aktiv"
+
+#: includes/class-sosharu-admin.php:627 includes/class-sosharu-admin.php:1064
+msgid "Off"
+msgstr "Aus"
+
+#: includes/class-sosharu-admin.php:633
+msgid "Meta tokens"
+msgstr "Meta-Tokens"
+
+#: includes/class-sosharu-admin.php:636
+msgid "Check and renew"
+msgstr "Prüfen und erneuern"
+
+#: includes/class-sosharu-admin.php:637
+msgid "Meta settings"
+msgstr "Meta-Einstellungen"
+
+#: includes/class-sosharu-admin.php:643
+msgid "Recent activity"
+msgstr "Letzte Aktivitäten"
+
+#: includes/class-sosharu-admin.php:664
+msgid "Not checked yet."
+msgstr "Noch nicht geprüft."
+
+#: includes/class-sosharu-admin.php:670
+msgid "Inactive"
+msgstr "Inaktiv"
+
+#: includes/class-sosharu-admin.php:672
+msgid "Valid"
+msgstr "Gültig"
+
+#: includes/class-sosharu-admin.php:672
+msgid "Expired"
+msgstr "Abgelaufen"
+
+#: includes/class-sosharu-admin.php:677
+msgid "Checked: %s"
+msgstr "Geprüft: %s"
+
+#: includes/class-sosharu-admin.php:683
+msgid "No jobs yet."
+msgstr "Noch keine Aufträge."
+
+#: includes/class-sosharu-admin.php:690
+msgid "ID"
+msgstr "ID"
+
+#: includes/class-sosharu-admin.php:691
+msgid "Post"
+msgstr "Beitrag"
+
+#: includes/class-sosharu-admin.php:692 includes/class-sosharu-admin.php:1013
+msgid "Platform"
+msgstr "Plattform"
+
+#: includes/class-sosharu-admin.php:693
+msgid "Status"
+msgstr "Status"
+
+#: includes/class-sosharu-admin.php:694
+msgid "Scheduled"
+msgstr "Geplant"
+
+#: includes/class-sosharu-admin.php:695 includes/class-sosharu-admin.php:1025
+msgid "Message"
+msgstr "Nachricht"
+
+#: includes/class-sosharu-admin.php:719
+msgid "Retry"
+msgstr "Erneut versuchen"
+
+#: includes/class-sosharu-admin.php:722
+msgid "Delete"
+msgstr "Löschen"
+
+#: includes/class-sosharu-admin.php:722
+msgid "Delete this job? If it was sent, the post could be shared again."
+msgstr "Diesen Auftrag löschen? Wurde er gesendet, könnte der Beitrag erneut geteilt werden."
+
+#: includes/class-sosharu-admin.php:746
+msgid "Active channels receive every post that is published with \"Share on social media\" ticked. Switches save immediately."
+msgstr "Aktive Kanäle erhalten jeden Beitrag, der mit Häkchen bei „Auf Social Media teilen“ veröffentlicht wird. Schalter speichern sofort."
+
+#: includes/class-sosharu-admin.php:756
+msgid "Credentials stored"
+msgstr "Zugangsdaten gespeichert"
+
+#: includes/class-sosharu-admin.php:756
+msgid "Credentials missing"
+msgstr "Zugangsdaten fehlen"
+
+#: includes/class-sosharu-admin.php:768
+msgid "Facebook app with Facebook Login. After saving, connect with the button; the token is renewed automatically."
+msgstr "Facebook-App mit Facebook Login. Nach dem Speichern über den Button verbinden; der Token wird automatisch erneuert."
+
+#: includes/class-sosharu-admin.php:769
+msgid "Instagram business or creator account that is linked to a Facebook page. Posts need an image."
+msgstr "Instagram-Business- oder Creator-Konto, das mit einer Facebook-Seite verknüpft ist. Beiträge brauchen ein Bild."
+
+#: includes/class-sosharu-admin.php:770
+msgid "Threads app (Meta). A token entered by hand is exchanged for a 60-day token and renewed automatically."
+msgstr "Threads-App (Meta). Ein von Hand eingetragener Token wird gegen einen 60-Tage-Token getauscht und automatisch erneuert."
+
+#: includes/class-sosharu-admin.php:771
+msgid "Create an app password under Settings > Privacy and security > App passwords. Do not use your login password."
+msgstr "Lege unter Einstellungen > Privatsphäre und Sicherheit > App-Passwörter ein App-Passwort an. Nutze nicht dein Login-Passwort."
+
+#: includes/class-sosharu-admin.php:772
+msgid "Preferences > Development > New application with the scope write:statuses and write:media."
+msgstr "Einstellungen > Entwicklung > Neue Anwendung mit den Berechtigungen write:statuses und write:media."
+
+#: includes/class-sosharu-admin.php:773
+msgid "Developer portal app with read and write permission (OAuth 1.0a keys and tokens)."
+msgstr "App im Developer Portal mit Lese- und Schreibrecht (OAuth-1.0a-Schlüssel und -Tokens)."
+
+#: includes/class-sosharu-admin.php:774
+msgid "OAuth 2 access token of a Tumblr app with the scope \"write\"."
+msgstr "OAuth-2-Zugriffstoken einer Tumblr-App mit der Berechtigung „write“."
+
+#: includes/class-sosharu-admin.php:775
+msgid "Content Posting API token with video.publish. TikTok only accepts images from a verified domain."
+msgstr "Token der Content Posting API mit video.publish. TikTok nimmt Bilder nur von einer verifizierten Domain an."
+
+#: includes/class-sosharu-admin.php:776
+msgid "Access token with pins:write and boards:read. The board ID is in the board URL or the API."
+msgstr "Zugriffstoken mit pins:write und boards:read. Die Board-ID steht in der Board-URL oder in der API."
+
+#: includes/class-sosharu-admin.php:777
+msgid "Reddit app of the type \"script\". Link posts go to a subreddit (r/name) or your profile (u/name)."
+msgstr "Reddit-App vom Typ „script“. Link-Beiträge gehen in einen Subreddit (r/name) oder dein Profil (u/name)."
+
+#: includes/class-sosharu-admin.php:778
+msgid "Channel settings > Integrations > Webhooks > New webhook > Copy URL."
+msgstr "Kanaleinstellungen > Integrationen > Webhooks > Neuer Webhook > URL kopieren."
+
+#: includes/class-sosharu-admin.php:779
+msgid "Create a bot with @BotFather and add it as admin to the channel or group."
+msgstr "Lege mit @BotFather einen Bot an und füge ihn als Admin zum Kanal oder zur Gruppe hinzu."
+
+#: includes/class-sosharu-admin.php:791
+msgid "Ready"
+msgstr "Bereit"
+
+#: includes/class-sosharu-admin.php:792
+msgid "Share new posts here"
+msgstr "Neue Beiträge hier teilen"
+
+#: includes/class-sosharu-admin.php:792
+msgid "Needs an image: YouTube thumbnail or featured image."
+msgstr "Braucht ein Bild: YouTube-Vorschaubild oder Beitragsbild."
+
+#: includes/class-sosharu-admin.php:809
+msgid "Stored — leave empty to keep"
+msgstr "Gespeichert – leer lassen zum Behalten"
+
+#: includes/class-sosharu-admin.php:818
+msgid "Save"
+msgstr "Speichern"
+
+#: includes/class-sosharu-admin.php:820
+msgid "Remove credentials"
+msgstr "Zugangsdaten entfernen"
+
+#: includes/class-sosharu-admin.php:820
+msgid "Remove all stored credentials of this platform?"
+msgstr "Alle gespeicherten Zugangsdaten dieser Plattform entfernen?"
+
+#: includes/class-sosharu-admin.php:833
+msgid "Connect with %s"
+msgstr "Mit %s verbinden"
+
+#: includes/class-sosharu-admin.php:841
+msgid "Facebook page"
+msgstr "Facebook-Seite"
+
+#: includes/class-sosharu-admin.php:843
+msgid "The pages could not be loaded:"
+msgstr "Die Seiten konnten nicht geladen werden:"
+
+#: includes/class-sosharu-admin.php:845
+msgid "This account manages no Facebook page."
+msgstr "Dieses Konto verwaltet keine Facebook-Seite."
+
+#: includes/class-sosharu-admin.php:849
+msgid "First page of the account"
+msgstr "Erste Seite des Kontos"
+
+#: includes/class-sosharu-admin.php:854
+msgid "Reload"
+msgstr "Neu laden"
+
+#: includes/class-sosharu-admin.php:869
+msgid "%s is connected."
+msgstr "%s ist verbunden."
+
+#: includes/class-sosharu-admin.php:871
+msgid "The connection failed:"
+msgstr "Die Verbindung ist fehlgeschlagen:"
+
+#: includes/class-sosharu-admin.php:880
+msgid "Meta apps"
+msgstr "Meta-Apps"
+
+#: includes/class-sosharu-admin.php:881
+msgid "Enter this address as valid OAuth redirect URI in your Meta apps (Facebook Login and Threads), save the app ID and secret below, then connect."
+msgstr "Trage diese Adresse in deinen Meta-Apps (Facebook Login und Threads) als gültige OAuth-Weiterleitungs-URI ein, speichere unten App-ID und App-Geheimcode und verbinde dann."
+
+#: includes/class-sosharu-admin.php:883
+msgid "Redirect URI"
+msgstr "Weiterleitungs-URI"
+
+#: includes/class-sosharu-admin.php:885
+msgid "Copy"
+msgstr "Kopieren"
+
+#: includes/class-sosharu-admin.php:926
+msgid "All"
+msgstr "Alle"
+
+#: includes/class-sosharu-admin.php:942
+msgid "Delete waiting jobs"
+msgstr "Wartende Aufträge löschen"
+
+#: includes/class-sosharu-admin.php:942
+msgid "Delete all waiting jobs?"
+msgstr "Alle wartenden Aufträge löschen?"
+
+#: includes/class-sosharu-admin.php:943
+msgid "Delete finished jobs"
+msgstr "Erledigte Aufträge löschen"
+
+#: includes/class-sosharu-admin.php:943
+msgid "Delete all finished jobs? Their posts could be shared a second time if they are saved with \"Share on social media\" ticked."
+msgstr "Alle erledigten Aufträge löschen? Ihre Beiträge könnten ein zweites Mal geteilt werden, wenn sie mit Häkchen bei „Auf Social Media teilen“ gespeichert werden."
+
+#: includes/class-sosharu-admin.php:950
+msgid "Page %1$d of %2$d"
+msgstr "Seite %1$d von %2$d"
+
+#: includes/class-sosharu-admin.php:954
+msgid "A failed job is tried three times (after 5, 10 and 20 minutes). Texts of finished jobs are removed after 14 days; the entry stays, so a post is never shared twice."
+msgstr "Ein fehlgeschlagener Auftrag wird dreimal versucht (nach 5, 10 und 20 Minuten). Texte erledigter Aufträge werden nach 14 Tagen entfernt; der Eintrag bleibt, damit ein Beitrag nie doppelt geteilt wird."
+
+#: includes/class-sosharu-admin.php:968
+msgid "Editor"
+msgstr "Editor"
+
+#: includes/class-sosharu-admin.php:969
+msgid "Tick \"Share on social media\" for new posts"
+msgstr "„Auf Social Media teilen“ bei neuen Beiträgen vorab anhaken"
+
+#: includes/class-sosharu-admin.php:969
+msgid "Only for posts that have never been saved with the box. Already published posts keep their choice, so fixing a typo does not share them again."
+msgstr "Nur für Beiträge, die noch nie mit der Box gespeichert wurden. Veröffentlichte Beiträge behalten ihre Wahl, damit eine Tippfehler-Korrektur sie nicht erneut teilt."
+
+#: includes/class-sosharu-admin.php:972
+msgid "Queue runner"
+msgstr "Abarbeitung der Warteschlange"
+
+#: includes/class-sosharu-admin.php:973
+msgid "Process the queue with WP-Cron"
+msgstr "Warteschlange per WP-Cron abarbeiten"
+
+#: includes/class-sosharu-admin.php:973
+msgid "Every 5 minutes, up to 10 jobs per run. Switch off when a system cron job runs \"wp sosharu run\"."
+msgstr "Alle 5 Minuten, bis zu 10 Aufträge pro Lauf. Ausschalten, wenn ein System-Cronjob „wp sosharu run“ startet."
+
+#: includes/class-sosharu-admin.php:975
+msgid "DISABLE_WP_CRON is set: WP-Cron events only run when a system cron job calls wp-cron.php or \"wp cron event run --due-now\"."
+msgstr "DISABLE_WP_CRON ist gesetzt: WP-Cron-Ereignisse laufen nur, wenn ein System-Cronjob wp-cron.php oder „wp cron event run --due-now“ aufruft."
+
+#: includes/class-sosharu-admin.php:979
+msgid "Mode"
+msgstr "Modus"
+
+#: includes/class-sosharu-admin.php:980
+msgid "Simulation mode"
+msgstr "Simulationsmodus"
+
+#: includes/class-sosharu-admin.php:980
+msgid "Jobs are processed and marked as simulated, but nothing is sent to the platforms."
+msgstr "Aufträge werden abgearbeitet und als simuliert markiert, aber nichts wird an die Plattformen gesendet."
+
+#: includes/class-sosharu-admin.php:983
+msgid "WP-CLI"
+msgstr "WP-CLI"
+
+#: includes/class-sosharu-admin.php:984
+msgid "On large sites a system cron job is more reliable than WP-Cron. WP-CLI waits 5 seconds between two jobs and 60 seconds after Instagram."
+msgstr "Auf großen Seiten ist ein System-Cronjob zuverlässiger als WP-Cron. WP-CLI wartet 5 Sekunden zwischen zwei Aufträgen und 60 Sekunden nach Instagram."
+
+#: includes/class-sosharu-admin.php:986
+msgid "up to 5 due jobs"
+msgstr "bis zu 5 fällige Aufträge"
+
+#: includes/class-sosharu-admin.php:987
+msgid "all due jobs"
+msgstr "alle fälligen Aufträge"
+
+#: includes/class-sosharu-admin.php:988
+msgid "all waiting jobs, also those not due yet"
+msgstr "alle wartenden Aufträge, auch noch nicht fällige"
+
+#: includes/class-sosharu-admin.php:989
+msgid "queue and channels"
+msgstr "Warteschlange und Kanäle"
+
+#: includes/class-sosharu-admin.php:990
+msgid "try a failed job again"
+msgstr "fehlgeschlagenen Auftrag erneut versuchen"
+
+#: includes/class-sosharu-admin.php:991
+msgid "delete jobs"
+msgstr "Aufträge löschen"
+
+#: includes/class-sosharu-admin.php:992
+msgid "check and renew the Meta tokens"
+msgstr "Meta-Tokens prüfen und erneuern"
+
+#: includes/class-sosharu-admin.php:1009
+msgid "The message is posted for real, also in simulation mode."
+msgstr "Die Nachricht wird wirklich gepostet, auch im Simulationsmodus."
+
+#: includes/class-sosharu-admin.php:1016
+msgid "off"
+msgstr "aus"
+
+#: includes/class-sosharu-admin.php:1021
+msgid "Post ID (optional)"
+msgstr "Beitrags-ID (optional)"
+
+#: includes/class-sosharu-admin.php:1022
+msgid "for link and image"
+msgstr "für Link und Bild"
+
+#: includes/class-sosharu-admin.php:1026
+msgid "This is a test message from Sōsharumedia 🚀"
+msgstr "Das ist eine Testnachricht aus Sōsharumedia 🚀"
+
+#: includes/class-sosharu-admin.php:1028
+msgid "Send"
+msgstr "Senden"
+
+#: includes/class-sosharu-admin.php:1034
+msgid "Notes"
+msgstr "Hinweise"
+
+#: includes/class-sosharu-admin.php:1035
+msgid "Instagram, TikTok and Pinterest need an image. Without a post ID the test fails there on purpose, which confirms that the connection reports errors."
+msgstr "Instagram, TikTok und Pinterest brauchen ein Bild. Ohne Beitrags-ID schlägt der Test dort absichtlich fehl – das bestätigt, dass die Verbindung Fehler meldet."
+
+#: includes/class-sosharu-admin.php:1036
+msgid "With a post ID, the link and the image of that post are used (Hydro short link or permalink, YouTube thumbnail or featured image)."
+msgstr "Mit Beitrags-ID werden Link und Bild dieses Beitrags genutzt (Hydro-Kurzlink oder Permalink, YouTube-Vorschaubild oder Beitragsbild)."
+
+#: includes/class-sosharu-admin.php:1050
+msgid "Plugin"
+msgstr "Plugin"
+
+#: includes/class-sosharu-admin.php:1052
+msgid "Version"
+msgstr "Version"
+
+#: includes/class-sosharu-admin.php:1053
+msgid "Queue table"
+msgstr "Tabelle der Warteschlange"
+
+#: includes/class-sosharu-admin.php:1054
+msgid "Jobs in the table"
+msgstr "Aufträge in der Tabelle"
+
+#: includes/class-sosharu-admin.php:1055
+msgid "Encryption (AES-256-GCM)"
+msgstr "Verschlüsselung (AES-256-GCM)"
+
+#: includes/class-sosharu-admin.php:1055
+msgid "Available"
+msgstr "Verfügbar"
+
+#: includes/class-sosharu-admin.php:1055
+msgid "Not available"
+msgstr "Nicht verfügbar"
+
+#: includes/class-sosharu-admin.php:1056
+msgid "Hydro Shortlinks"
+msgstr "Hydro Shortlinks"
+
+#: includes/class-sosharu-admin.php:1056
+msgid "Found"
+msgstr "Gefunden"
+
+#: includes/class-sosharu-admin.php:1056
+msgid "Not installed (permalinks are shared)"
+msgstr "Nicht installiert (Permalinks werden geteilt)"
+
+#: includes/class-sosharu-admin.php:1057
+msgid "Video source"
+msgstr "Videoquelle"
+
+#: includes/class-sosharu-admin.php:1057
+msgid "Theme function"
+msgstr "Theme-Funktion"
+
+#: includes/class-sosharu-admin.php:1057
+msgid "YouTube link in the post content"
+msgstr "YouTube-Link im Beitragsinhalt"
+
+#: includes/class-sosharu-admin.php:1058
+msgid "Post types"
+msgstr "Inhaltstypen"
+
+#: includes/class-sosharu-admin.php:1064
+msgid "WP-Cron runner"
+msgstr "WP-Cron-Abarbeitung"
+
+#: includes/class-sosharu-admin.php:1064
+msgid "On"
+msgstr "An"
+
+#: includes/class-sosharu-admin.php:1065
+msgid "Next WP-Cron run"
+msgstr "Nächster WP-Cron-Lauf"
+
+#: includes/class-sosharu-admin.php:1066
+msgid "Yes"
+msgstr "Ja"
+
+#: includes/class-sosharu-admin.php:1066
+msgid "No"
+msgstr "Nein"
+
+#: includes/class-sosharu-admin.php:1069
+msgid "Lock"
+msgstr "Sperre"
+
+#: includes/class-sosharu-admin.php:1069
+msgid "Held since %s"
+msgstr "Gesetzt seit %s"
+
+#: includes/class-sosharu-admin.php:1069
+msgid "Free"
+msgstr "Frei"
+
+#: includes/class-sosharu-admin.php:1072
+msgid "Database"
+msgstr "Datenbank"
+
+#: includes/class-sosharu-admin.php:234
+msgid "%d waiting job deleted."
+msgid_plural "%d waiting jobs deleted."
+msgstr[0] "%d wartender Auftrag gelöscht."
+msgstr[1] "%d wartende Aufträge gelöscht."
+
+#: includes/class-sosharu-admin.php:240
+msgid "%d finished job deleted."
+msgid_plural "%d finished jobs deleted."
+msgstr[0] "%d erledigter Auftrag gelöscht."
+msgstr[1] "%d erledigte Aufträge gelöscht."
+
+#: includes/class-sosharu-admin.php:463
+msgid "%d job has been waiting for over an hour"
+msgid_plural "%d jobs have been waiting for over an hour"
+msgstr[0] "%d Auftrag wartet seit über einer Stunde"
+msgstr[1] "%d Aufträge warten seit über einer Stunde"
+
+#: includes/class-sosharu-admin.php:479
+msgid "%d job failed"
+msgid_plural "%d jobs failed"
+msgstr[0] "%d Auftrag fehlgeschlagen"
+msgstr[1] "%d Aufträge fehlgeschlagen"
+
+#: includes/class-sosharu-admin.php:712
+msgid "%d attempt"
+msgid_plural "%d attempts"
+msgstr[0] "%d Versuch"
+msgstr[1] "%d Versuche"
+
+#: includes/class-sosharu-metabox.php:43
+msgid "Short link"
+msgstr "Kurzlink"
+
+#: includes/class-sosharu-metabox.php:50
+msgid "Share on social media"
+msgstr "Auf Social Media teilen"
+
+#: includes/class-sosharu-metabox.php:58
+msgid "No channel is active yet. Choose channels in the Sōsharumedia settings."
+msgstr "Noch kein Kanal ist aktiv. Wähle Kanäle in den Sōsharumedia-Einstellungen."
+
+#: includes/class-sosharu-metabox.php:65
+msgid "Own text per platform (optional)"
+msgstr "Eigener Text pro Plattform (optional)"
+
+#: includes/class-sosharu-metabox.php:66
+msgid "Leave empty to use the default text."
+msgstr "Leer lassen für den Standardtext."
+
+#: includes/class-sosharu-metabox.php:56
+msgid "Queued for %d active channel when the post is published."
+msgid_plural "Queued for %d active channels when the post is published."
+msgstr[0] "Kommt beim Veröffentlichen für %d aktiven Kanal in die Warteschlange."
+msgstr[1] "Kommt beim Veröffentlichen für %d aktive Kanäle in die Warteschlange."
+
+#: includes/class-sosharu-oauth.php:93
+msgid "The login link has expired. Please start the connection again."
+msgstr "Der Login-Link ist abgelaufen. Bitte starte die Verbindung neu."
+
+#: includes/class-sosharu-oauth.php:113 includes/class-sosharu-oauth.php:136
+msgid "App ID or app secret is missing."
+msgstr "App-ID oder App-Geheimcode fehlt."
+
+#: includes/class-sosharu-oauth.php:169
+msgid "Unexpected answer (HTTP %d)."
+msgstr "Unerwartete Antwort (HTTP %d)."
+
+#: includes/class-sosharu-publisher.php:61
+msgid "%s: credentials are missing."
+msgstr "%s: Zugangsdaten fehlen."
+
+#: includes/class-sosharu-publisher.php:66
+msgid "%s needs an image (YouTube thumbnail or featured image)."
+msgstr "%s braucht ein Bild (YouTube-Vorschaubild oder Beitragsbild)."
+
+#: includes/class-sosharu-publisher.php:121
+msgid "Facebook: no page found for this account."
+msgstr "Facebook: Für dieses Konto wurde keine Seite gefunden."
+
+#: includes/class-sosharu-publisher.php:163
+msgid "Instagram: no business account is linked to a Facebook page."
+msgstr "Instagram: Mit keiner Facebook-Seite ist ein Business-Konto verknüpft."
+
+#: includes/class-sosharu-publisher.php:175
+msgid "Instagram: the media container was not created."
+msgstr "Instagram: Der Medien-Container wurde nicht angelegt."
+
+#: includes/class-sosharu-publisher.php:190
+msgid "Instagram: the media was not ready in time."
+msgstr "Instagram: Das Medium war nicht rechtzeitig bereit."
+
+#: includes/class-sosharu-publisher.php:212
+msgid "Threads: the post container was not created."
+msgstr "Threads: Der Beitrags-Container wurde nicht angelegt."
+
+#: includes/class-sosharu-publisher.php:226
+msgid "Threads: the post was not ready in time."
+msgstr "Threads: Der Beitrag war nicht rechtzeitig bereit."
+
+#: includes/class-sosharu-publisher.php:242
+msgid "Bluesky: login failed."
+msgstr "Bluesky: Anmeldung fehlgeschlagen."
+
+#: includes/class-sosharu-publisher.php:439
+msgid "Reddit: login failed."
+msgstr "Reddit: Anmeldung fehlgeschlagen."
+
+#: includes/class-sosharu-queue.php:238
+msgid "Recovered stuck jobs: %d"
+msgstr "Hängende Aufträge zurückgesetzt: %d"
+
+#: includes/class-sosharu-queue.php:268
+msgid "#%1$d %2$s: simulated"
+msgstr "#%1$d %2$s: simuliert"
+
+#: includes/class-sosharu-queue.php:288
+msgid "#%1$d %2$s: %3$s"
+msgstr "#%1$d %2$s: %3$s"
+
+#: includes/class-sosharu-queue.php:293
+msgid "#%1$d %2$s: sent"
+msgstr "#%1$d %2$s: gesendet"
+
+#: includes/class-sosharu-queue.php:300
+msgid "Waiting %d seconds (rate limit protection)…"
+msgstr "Warte %d Sekunden (Schutz vor Rate-Limits)…"
+
+#: includes/class-sosharu-settings.php:89 includes/class-sosharu-settings.php:104 includes/class-sosharu-settings.php:119
+msgid "App ID"
+msgstr "App-ID"
+
+#: includes/class-sosharu-settings.php:90 includes/class-sosharu-settings.php:105 includes/class-sosharu-settings.php:120
+msgid "App secret"
+msgstr "App-Geheimcode"
+
+#: includes/class-sosharu-settings.php:91 includes/class-sosharu-settings.php:106
+msgid "User access token (manual, optional)"
+msgstr "Nutzer-Zugriffstoken (manuell, optional)"
+
+#: includes/class-sosharu-settings.php:121
+msgid "Access token (manual, optional)"
+msgstr "Zugriffstoken (manuell, optional)"
+
+#: includes/class-sosharu-settings.php:134
+msgid "Handle"
+msgstr "Handle"
+
+#: includes/class-sosharu-settings.php:135
+msgid "App password"
+msgstr "App-Passwort"
+
+#: includes/class-sosharu-settings.php:148
+msgid "Instance URL"
+msgstr "Instanz-URL"
+
+#: includes/class-sosharu-settings.php:149 includes/class-sosharu-settings.php:192 includes/class-sosharu-settings.php:206 includes/class-sosharu-settings.php:219
+msgid "Access token"
+msgstr "Zugriffstoken"
+
+#: includes/class-sosharu-settings.php:162
+msgid "Webhook URL"
+msgstr "Webhook-URL"
+
+#: includes/class-sosharu-settings.php:163
+msgid "Message above the embed"
+msgstr "Nachricht über der Einbettung"
+
+#: includes/class-sosharu-settings.php:176
+msgid "Bot token"
+msgstr "Bot-Token"
+
+#: includes/class-sosharu-settings.php:177
+msgid "Chat ID"
+msgstr "Chat-ID"
+
+#: includes/class-sosharu-settings.php:190
+msgid "API key"
+msgstr "API-Schlüssel"
+
+#: includes/class-sosharu-settings.php:191
+msgid "API key secret"
+msgstr "API-Schlüssel-Geheimnis"
+
+#: includes/class-sosharu-settings.php:193
+msgid "Access token secret"
+msgstr "Zugriffstoken-Geheimnis"
+
+#: includes/class-sosharu-settings.php:220
+msgid "Board ID"
+msgstr "Board-ID"
+
+#: includes/class-sosharu-settings.php:233
+msgid "Client ID"
+msgstr "Client-ID"
+
+#: includes/class-sosharu-settings.php:234
+msgid "Client secret"
+msgstr "Client-Geheimnis"
+
+#: includes/class-sosharu-settings.php:235
+msgid "Username"
+msgstr "Benutzername"
+
+#: includes/class-sosharu-settings.php:236
+msgid "Password"
+msgstr "Passwort"
+
+#: includes/class-sosharu-settings.php:237
+msgid "Subreddit or profile"
+msgstr "Subreddit oder Profil"
+
+#: includes/class-sosharu-settings.php:237
+msgid "or"
+msgstr "oder"
+
+#: includes/class-sosharu-settings.php:250
+msgid "Blog name"
+msgstr "Blog-Name"
+
+#: includes/class-sosharu-settings.php:251
+msgid "OAuth 2 access token"
+msgstr "OAuth-2-Zugriffstoken"
+
+#: includes/class-sosharu-settings.php:298
+msgid "📢 **New post**"
+msgstr "📢 **Neuer Beitrag**"
