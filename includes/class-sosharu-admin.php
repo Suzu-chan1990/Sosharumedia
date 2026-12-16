@@ -843,6 +843,7 @@ class Sosharu_Admin {
             'th'        => __( 'Threads app (Meta). A token entered by hand is exchanged for a 60-day token and renewed automatically.', 'sosharumedia' ),
             'bsky'      => __( 'Create an app password under Settings > Privacy and security > App passwords. Do not use your login password.', 'sosharumedia' ),
             'masto'     => __( 'Preferences > Development > New application with the scope write:statuses and write:media.', 'sosharumedia' ),
+            'misskey'   => __( 'Settings > API > Generate access token with the permissions "Compose or delete notes" and "Access your Drive files". Works with every Misskey instance.', 'sosharumedia' ),
             'twitter'   => __( 'Developer portal app with read and write permission (OAuth 1.0a keys and tokens).', 'sosharumedia' ),
             'tumblr'    => __( 'OAuth 2 access token of a Tumblr app with the scope "write".', 'sosharumedia' ),
             'tiktok'    => __( 'Content Posting API token with video.publish. TikTok only accepts images from a verified domain.', 'sosharumedia' ),

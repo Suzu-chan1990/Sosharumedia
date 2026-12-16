@@ -2,7 +2,7 @@
 
 # Sōsharumedia (ソーシャルメディア)
 
-WordPress plugin that shares new posts on social media through a queue: Facebook, Instagram, Threads, Bluesky, Mastodon, X, Tumblr, TikTok, Pinterest, Reddit, Discord and Telegram.
+WordPress plugin that shares new posts on social media through a queue: Facebook, Instagram, Threads, Bluesky, Mastodon, Misskey, X, Tumblr, TikTok, Pinterest, Reddit, Discord and Telegram.
 
 When a post is published with **Share on social media** ticked, one job per active platform goes into the queue. The jobs are sent one after another and retried when a platform fails. Posts with a YouTube video share the YouTube thumbnail as image, other posts their featured image.
 
@@ -60,6 +60,7 @@ The menu entry keeps its slug (`admin.php?page=sosharu`), icon and position from
 | Threads | Threads app (ID, secret), login or token | Image or text post |
 | Bluesky | Handle, app password | Text with link card and thumbnail |
 | Mastodon | Instance URL, access token | Text with image |
+| Misskey | Instance URL, access token (notes and Drive permission) | Note with image |
 | X | OAuth 1.0a keys and tokens | Text (280 characters) |
 | Tumblr | Blog name, OAuth 2 token | Text and link block |
 | TikTok | Content Posting API token | Photo post (image from a verified domain) |
@@ -94,7 +95,7 @@ The queue is processed by one of:
 Each platform uses one of two default texts:
 
 - **Long** (Facebook, Instagram, Discord, Telegram, TikTok, Pinterest, Tumblr): `Title - link`, blank line, post text (max. 2,100 characters). The first line of the post is dropped when it repeats the title.
-- **Short** (Threads, Bluesky, Mastodon, X, Reddit): title, blank line, link.
+- **Short** (Threads, Bluesky, Mastodon, Misskey, X, Reddit): title, blank line, link.
 
 In the editor, the Sōsharumedia box has an optional text per active platform. The link is the Hydro short link when Hydro Shortlinks is active, otherwise the permalink. Jobs queued before the short link existed get it at send time.
 
@@ -152,6 +153,7 @@ The file is plain JSON:
     "threads_app_secret": "",
     "bluesky_password": "",
     "mastodon_token": "",
+    "misskey_token": "",
     "discord_webhook": "",
     "telegram_bot_token": "",
     "twitter_api_key": "",

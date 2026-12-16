@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.1.2]
+
+### Added
+- **Misskey** (any instance): note with the image (uploaded to the Drive of the account), short text like Mastodon, own text per post, `misskey_token` in the secrets file.
+
 ## [1.1.1]
 
 ### Added

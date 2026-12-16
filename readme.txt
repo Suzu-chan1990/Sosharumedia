@@ -4,11 +4,11 @@ Tags: social media, auto post, bluesky, mastodon, threads
 Requires at least: 7.2
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Shares new posts automatically on Facebook, Instagram, Threads, Bluesky, Mastodon, X, Discord, Telegram, TikTok, Pinterest, Reddit and Tumblr.
+Shares new posts automatically on Facebook, Instagram, Threads, Bluesky, Mastodon, Misskey, X, Discord, Telegram, TikTok, Pinterest, Reddit and Tumblr.
 
 == Description ==
 
@@ -19,7 +19,7 @@ It was built for video sites: when a post contains a YouTube video, the YouTube 
 = Platforms =
 
 * Facebook pages, Instagram (business and creator accounts) and Threads, with Meta login and automatic token renewal
-* Bluesky (link card with image), Mastodon (with image), X, Tumblr
+* Bluesky (link card with image), Mastodon and Misskey (with image), X, Tumblr
 * TikTok (photo post) and Pinterest (pin)
 * Reddit (link post), Discord (webhook) and Telegram (bot)
 
@@ -73,6 +73,10 @@ Terms: https://bsky.social/about/support/tos – Privacy: https://bsky.social/ab
 = Mastodon =
 
 The instance you enter (for example `mastodon.social`). Uploads the image and creates the post with your access token. The terms and the privacy policy of that instance apply; you find them on the instance's "About" page.
+
+= Misskey =
+
+The instance you enter (for example `misskey.io`). Uploads the image to the Drive of your account and creates the note with your access token. The terms and the privacy policy of that instance apply; you find them on the instance's "About" page.
 
 = X (Twitter) =
 
@@ -167,6 +171,9 @@ Uninstalling (deleting) the plugin removes the queue table, all settings and cre
 
 == Changelog ==
 
+= 1.1.2 =
+* New: Misskey (any instance): note with image, own text per post, works with the secrets file.
+
 = 1.1.1 =
 * New: optional secrets file outside the database (`SOSHARU_SECRETS_FILE`): fixed credentials are read only from the file and removed from the database; the Meta tokens are encrypted with the key from the file.
 * New: WP-CLI `secrets-template` and `secrets-check`; status and warnings in the admin screen.
@@ -197,6 +204,9 @@ Uninstalling (deleting) the plugin removes the queue table, all settings and cre
 * Fixed: Facebook/Threads tokens refreshed by the publisher were stored in the wrong place.
 
 == Upgrade Notice ==
+
+= 1.1.2 =
+New channel: Misskey.
 
 = 1.1.1 =
 Optional secrets file outside the database. Nothing changes until SOSHARU_SECRETS_FILE is defined.

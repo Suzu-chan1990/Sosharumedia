@@ -201,6 +201,20 @@ class Sosharu_Settings {
                     'mastodon_token' => array( 'label' => __( 'Access token', 'sosharumedia' ), 'type' => 'secret' ),
                 ),
             ),
+            'misskey'   => array(
+                'name'     => 'Misskey',
+                'job'      => 'misskey',
+                'text'     => 'micro',
+                'buffer'   => 5,
+                'group'    => 'micro',
+                'color'    => '#86b300',
+                'image'    => false,
+                'required' => array( 'misskey_url', 'misskey_token' ),
+                'fields'   => array(
+                    'misskey_url'   => array( 'label' => __( 'Instance URL', 'sosharumedia' ), 'type' => 'url', 'placeholder' => 'https://misskey.example' ),
+                    'misskey_token' => array( 'label' => __( 'Access token', 'sosharumedia' ), 'type' => 'secret' ),
+                ),
+            ),
             'discord'   => array(
                 'name'     => 'Discord',
                 'job'      => 'discord',

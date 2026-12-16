@@ -32,6 +32,7 @@ class Sosharu_Publisher {
             'threads'   => $this->threads( $job ),
             'bluesky'   => $this->bluesky( $job ),
             'mastodon'  => $this->mastodon( $job ),
+            'misskey'   => $this->misskey( $job ),
             'discord'   => $this->discord( $job ),
             'telegram'  => $this->telegram( $job ),
             'twitter'   => $this->twitter( $job ),
@@ -312,6 +313,41 @@ class Sosharu_Publisher {
         }
 
         return $this->check( $this->json_post( $url . '/api/v1/statuses', $status, $auth ), 'Mastodon' );
+    }
+
+    private function misskey( object $job ) {
+        $url   = untrailingslashit( (string) Sosharu_Settings::get( 'misskey_url' ) );
+        $token = Sosharu_Settings::secret( 'misskey_token' );
+        if ( $url === '' || $token === '' ) return $this->missing( 'Misskey' );
+
+        // Misskey takes the token as "i" in the body (works on all versions).
+        $note = array( 'i' => $token, 'text' => mb_substr( $job->final_text, 0, 3000 ), 'visibility' => 'public' );
+
+        $image = $this->fetch_image( Sosharu_Post::image_url( $job->post_id ) );
+        if ( $image ) {
+            $boundary = 'sosharu' . wp_generate_password( 20, false, false );
+            $ext      = 'image/png' === $image[1] ? 'png' : ( 'image/webp' === $image[1] ? 'webp' : 'jpg' );
+            $body     = "--{$boundary}\r\n"
+                . "Content-Disposition: form-data; name=\"i\"\r\n\r\n"
+                . $token . "\r\n"
+                . "--{$boundary}\r\n"
+                . "Content-Disposition: form-data; name=\"file\"; filename=\"image.{$ext}\"\r\n"
+                . "Content-Type: {$image[1]}\r\n\r\n"
+                . $image[0] . "\r\n"
+                . "--{$boundary}--\r\n";
+            $upload = wp_remote_post( $url . '/api/drive/files/create', array(
+                'timeout' => 30,
+                'headers' => array( 'Content-Type' => 'multipart/form-data; boundary=' . $boundary ),
+                'body'    => $body,
+            ) );
+            $code = is_wp_error( $upload ) ? 0 : (int) wp_remote_retrieve_response_code( $upload );
+            if ( $code >= 200 && $code < 300 ) {
+                $file = json_decode( (string) wp_remote_retrieve_body( $upload ), true );
+                if ( ! empty( $file['id'] ) ) $note['fileIds'] = array( (string) $file['id'] );
+            }
+        }
+
+        return $this->check( $this->json_post( $url . '/api/notes/create', $note ), 'Misskey' );
     }
 
     private function oauth1_header( string $url, string $method, string $key, string $key_secret, string $token, string $token_secret ): string {

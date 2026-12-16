@@ -68,7 +68,7 @@ class Sosharu_Metabox {
                         <?php
                         if ( ! Sosharu_Settings::enabled( $key ) ) continue;
                         $value = (string) get_post_meta( $post->ID, '_sosharu_override_' . $key, true );
-                        if ( $value === '' && in_array( $key, array( 'th', 'masto', 'twitter', 'bsky' ), true ) ) {
+                        if ( $value === '' && in_array( $key, array( 'th', 'masto', 'misskey', 'twitter', 'bsky' ), true ) ) {
                             $value = $title . "\n\n" . $link;
                         }
                         ?>

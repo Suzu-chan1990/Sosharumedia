@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       Sōsharumedia
  * Plugin URI:        https://anime-mitsuketa.tokyo/
- * Description:       Shares new posts automatically on Facebook, Instagram, Threads, Bluesky, Mastodon, X, Discord, Telegram, TikTok, Pinterest, Reddit and Tumblr through a queue.
- * Version:           1.1.1
+ * Description:       Shares new posts automatically on Facebook, Instagram, Threads, Bluesky, Mastodon, Misskey, X, Discord, Telegram, TikTok, Pinterest, Reddit and Tumblr through a queue.
+ * Version:           1.1.2
  * Requires at least: 7.2
  * Requires PHP:      8.2
  * Author:            Saguya
@@ -18,7 +18,7 @@
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'SOSHARU_VERSION', '1.1.1' );
+define( 'SOSHARU_VERSION', '1.1.2' );
 define( 'SOSHARU_FILE', __FILE__ );
 define( 'SOSHARU_PATH', plugin_dir_path( __FILE__ ) );
 define( 'SOSHARU_URL', plugin_dir_url( __FILE__ ) );
