@@ -30,7 +30,7 @@ class Sosharu_Crypto {
     }
 
     public static function available(): bool {
-        return function_exists( 'openssl_encrypt' ) && in_array( 'aes-256-gcm', openssl_get_cipher_methods(), true );
+        return function_exists( 'openssl_encrypt' ) && function_exists( 'openssl_get_cipher_methods' ) && in_array( 'aes-256-gcm', openssl_get_cipher_methods(), true );
     }
 
     public static function is_encrypted( $value ): bool {
@@ -38,19 +38,24 @@ class Sosharu_Crypto {
     }
 
     /**
-     * @return string Encrypted value, or the input when it is empty or already encrypted.
+     * Encrypts a value. Fails closed: when AES-256-GCM is missing or encryption fails,
+     * null is returned and the caller must not store anything.
+     *
+     * @return string|null Encrypted value ('' for an empty input, unchanged if already encrypted), or null on failure.
      */
-    public static function encrypt( $plaintext ) {
-        if ( ! is_string( $plaintext ) ) return $plaintext;
+    public static function encrypt( $plaintext ): ?string {
+        if ( ! is_string( $plaintext ) ) return null;
         $plaintext = trim( $plaintext );
-        if ( $plaintext === '' || self::is_encrypted( $plaintext ) || ! self::available() ) return $plaintext;
+        if ( $plaintext === '' ) return '';
+        if ( self::is_encrypted( $plaintext ) ) return $plaintext;
+        if ( ! self::available() ) return null;
 
         // With a key in the secrets file, the database plus wp-config.php are not enough to decrypt.
         $file_key = Sosharu_Secrets::key();
         $iv       = random_bytes( 12 );
         $tag      = '';
         $cipher   = openssl_encrypt( $plaintext, 'aes-256-gcm', $file_key !== '' ? $file_key : self::key(), OPENSSL_RAW_DATA, $iv, $tag );
-        if ( false === $cipher || $tag === '' ) return $plaintext;
+        if ( false === $cipher || strlen( $tag ) !== 16 ) return null;
 
         return ( $file_key !== '' ? self::PREFIX_V2 : self::PREFIX ) . base64_encode( $iv . $tag . $cipher );
     }

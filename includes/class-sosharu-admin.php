@@ -166,7 +166,10 @@ class Sosharu_Admin {
                 if ( 'threads_token' === $field ) {
                     $value = Sosharu_OAuth::threads_manual_token( $value );
                 }
-                Sosharu_Settings::set_secret( $field, $value );
+                if ( ! Sosharu_Settings::set_secret( $field, $value ) ) {
+                    // Fail closed: never store a credential unencrypted.
+                    wp_send_json_error( array( 'message' => __( 'Encryption (AES-256-GCM) is not available on this server. Nothing was saved.', 'sosharumedia' ) ), 500 );
+                }
                 $reload = true;
             } elseif ( 'url' === $def['type'] ) {
                 Sosharu_Settings::set( $field, esc_url_raw( trim( sanitize_text_field( wp_unslash( $_POST[ $field ] ) ) ), array( 'https' ) ) );
@@ -521,6 +524,13 @@ class Sosharu_Admin {
         }
         if ( $expired ) {
             $recs[] = array( 'level' => 'important', 'title' => __( 'A Meta token has expired', 'sosharumedia' ), 'desc' => implode( ', ', array_map( 'ucfirst', $expired ) ), 'url' => self::url( 'meta' ), 'action' => __( 'Reconnect', 'sosharumedia' ) );
+        }
+        if ( ! Sosharu_Crypto::available() ) {
+            $recs[] = array( 'level' => 'important', 'title' => __( 'Encryption is not available', 'sosharumedia' ), 'desc' => __( 'PHP has no OpenSSL with AES-256-GCM. Credentials cannot be saved until it is available.', 'sosharumedia' ), 'url' => self::url( 'system' ), 'action' => __( 'System', 'sosharumedia' ) );
+        }
+        $plain = Sosharu_Settings::plain_secrets();
+        if ( $plain ) {
+            $recs[] = array( 'level' => 'important', 'title' => __( 'Credentials stored without encryption', 'sosharumedia' ), 'desc' => implode( ', ', $plain ), 'url' => self::url( 'system' ), 'action' => __( 'System', 'sosharumedia' ) );
         }
         $secrets = Sosharu_Secrets::status();
         if ( $secrets['active'] && ( '' !== $secrets['error'] || 'invalid' === $secrets['key'] || $secrets['inside_wp'] || $secrets['world_readable'] ) ) {

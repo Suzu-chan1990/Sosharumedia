@@ -121,6 +121,7 @@ final class Sosharu_Plugin {
     public static function sync_secrets() {
         if ( is_admin() || wp_doing_cron() || ( defined( 'WP_CLI' ) && WP_CLI ) ) {
             Sosharu_Secrets::sync();
+            Sosharu_Settings::encrypt_plain_leftovers();
         }
     }
 

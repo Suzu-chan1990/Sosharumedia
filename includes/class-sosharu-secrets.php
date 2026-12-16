@@ -173,7 +173,9 @@ class Sosharu_Secrets {
         foreach ( self::ROTATING as $field ) {
             $plain = Sosharu_Crypto::decrypt( get_option( 'sosharu_' . $field, '' ) );
             if ( '' !== $plain ) {
-                update_option( 'sosharu_' . $field, Sosharu_Crypto::encrypt( $plain ), false );
+                $encrypted = Sosharu_Crypto::encrypt( $plain );
+                if ( null === $encrypted ) return; // keep the old value, try again on the next request
+                update_option( 'sosharu_' . $field, $encrypted, false );
             }
         }
         update_option( 'sosharu_secrets_fp', $fp, false );

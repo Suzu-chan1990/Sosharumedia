@@ -11,6 +11,8 @@ All notable changes to this project are documented in this file.
 - Status of the secrets file in Settings and System, warnings on the dashboard (file not readable, invalid key, file inside WordPress, readable for every user, credentials left in the database).
 
 ### Changed
+- Meta Graph API **v27.0** (the old default v18.0 expired on January 26, 2026). Filter `sosharu_graph_version` still works.
+- **Fail closed**: credentials are never stored unencrypted. Without AES-256-GCM, or when encryption fails, saving is refused with an error and the Meta login stores nothing. Credentials left in plain text by 1.0.x (Discord webhook, Telegram bot token) are encrypted automatically; the dashboard warns while any credential is unencrypted.
 - Minimum PHP version is 8.2.
 
 ## [1.1.0]

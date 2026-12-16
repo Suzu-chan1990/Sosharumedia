@@ -170,6 +170,8 @@ Uninstalling (deleting) the plugin removes the queue table, all settings and cre
 = 1.1.1 =
 * New: optional secrets file outside the database (`SOSHARU_SECRETS_FILE`): fixed credentials are read only from the file and removed from the database; the Meta tokens are encrypted with the key from the file.
 * New: WP-CLI `secrets-template` and `secrets-check`; status and warnings in the admin screen.
+* Changed: Meta Graph API v27.0 (v18.0 expired on January 26, 2026).
+* Changed: credentials are never stored unencrypted: without AES-256-GCM, or if encryption fails, saving is refused (fail closed). Credentials left in plain text by 1.0.x (Discord webhook, Telegram bot token) are encrypted automatically.
 * Changed: minimum PHP version is 8.2.
 
 = 1.1.0 =

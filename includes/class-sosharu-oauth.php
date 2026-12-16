@@ -12,14 +12,17 @@ class Sosharu_OAuth {
 
     const HEALTH = 'sosharu_token_health';
 
+    /** Graph API version (v27.0: released 4 November 2026). */
+    const GRAPH_VERSION = 'v27.0';
+
     public static function init() {
         add_action( 'admin_init', array( __CLASS__, 'callback' ) );
     }
 
     /** Graph API version. Filter: sosharu_graph_version. */
     public static function graph(): string {
-        $version = (string) apply_filters( 'sosharu_graph_version', 'v18.0' );
-        return 'https://graph.facebook.com/' . ( preg_match( '/^v\d+\.\d+$/', $version ) ? $version : 'v18.0' );
+        $version = (string) apply_filters( 'sosharu_graph_version', self::GRAPH_VERSION );
+        return 'https://graph.facebook.com/' . ( preg_match( '/^v\d+\.\d+$/', $version ) ? $version : self::GRAPH_VERSION );
     }
 
     public static function redirect_uri(): string {
@@ -126,8 +129,7 @@ class Sosharu_OAuth {
 
             $long = self::threads_long_lived( (string) $short['access_token'], $secret );
             if ( is_wp_error( $long ) ) return $long;
-            self::store_token( 'threads_token', $long['access_token'], (int) ( $long['expires_in'] ?? 5184000 ) );
-            return true;
+            return self::store_token( 'threads_token', $long['access_token'], (int) ( $long['expires_in'] ?? 5184000 ) ) ? true : self::encryption_error();
         }
 
         $prefix = 'facebook' === $provider ? 'fb' : 'ig';
@@ -145,8 +147,7 @@ class Sosharu_OAuth {
 
         $long = self::fb_long_lived( (string) $short['access_token'], $app_id, $secret );
         if ( is_wp_error( $long ) ) return $long;
-        self::store_token( $prefix . '_token', $long['access_token'], 'fb' === $prefix ? (int) ( $long['expires_in'] ?? 5184000 ) : 0 );
-        return true;
+        return self::store_token( $prefix . '_token', $long['access_token'], 'fb' === $prefix ? (int) ( $long['expires_in'] ?? 5184000 ) : 0 ) ? true : self::encryption_error();
     }
 
     // =================================================================
@@ -190,11 +191,17 @@ class Sosharu_OAuth {
         ) ), 'https://graph.threads.net/v1.0/access_token' ), array( 'timeout' => 20 ) ) );
     }
 
-    public static function store_token( string $field, string $token, int $expires_in = 0 ): void {
-        Sosharu_Settings::set_secret( $field, $token );
+    /** @return bool False when the token could not be encrypted (nothing was stored). */
+    public static function store_token( string $field, string $token, int $expires_in = 0 ): bool {
+        if ( ! Sosharu_Settings::set_secret( $field, $token ) ) return false;
         if ( $expires_in > 0 ) {
             update_option( 'sosharu_' . $field . '_expires_at', time() + $expires_in, false );
         }
+        return true;
+    }
+
+    private static function encryption_error(): WP_Error {
+        return new WP_Error( 'crypto', __( 'Encryption (AES-256-GCM) is not available on this server. Nothing was saved.', 'sosharumedia' ) );
     }
 
     /**

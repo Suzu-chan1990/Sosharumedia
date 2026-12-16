@@ -121,7 +121,7 @@ wp sosharu secrets-check           # check the secrets file
 | `sosharu_post_link` | Link that is shared |
 | `sosharu_image_url` | Image that is shared |
 | `sosharu_texts` | The long and short default texts |
-| `sosharu_graph_version` | Graph API version (default `v18.0`) |
+| `sosharu_graph_version` | Graph API version (default `v27.0`) |
 | `sosharu_published` (action) | After a job was sent or failed: `( $result, $job )` |
 
 The video ID comes from the theme function `jpop_get_turbo_video()` when it exists, otherwise from the first YouTube link in the post content. NicoNico posts (`_niconico_video_id`) get a Hydro short link of the NicoNico video.

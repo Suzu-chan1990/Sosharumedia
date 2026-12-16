@@ -41,11 +41,59 @@ class Sosharu_Settings {
         return trim( Sosharu_Crypto::decrypt( get_option( 'sosharu_' . $key, '' ) ) );
     }
 
-    /** Stores a credential encrypted (an empty value removes it). Credentials from the secrets file are never stored. */
-    public static function set_secret( string $key, string $value ): void {
-        if ( Sosharu_Secrets::handles( $key ) ) return;
+    /**
+     * Stores a credential encrypted (an empty value removes it). Credentials from the secrets file
+     * are never stored. Fails closed: without working encryption nothing is written.
+     *
+     * @return bool False when the value could not be encrypted (nothing was stored).
+     */
+    public static function set_secret( string $key, string $value ): bool {
+        if ( Sosharu_Secrets::handles( $key ) ) return true;
         $value = trim( $value );
-        update_option( 'sosharu_' . $key, $value === '' ? '' : Sosharu_Crypto::encrypt( $value ), false );
+        if ( $value === '' ) {
+            update_option( 'sosharu_' . $key, '', false );
+            return true;
+        }
+        $encrypted = Sosharu_Crypto::encrypt( $value );
+        if ( null === $encrypted ) return false;
+        update_option( 'sosharu_' . $key, $encrypted, false );
+        return true;
+    }
+
+    /**
+     * 1.0.x stored the Discord webhook and the Telegram bot token in plain text, and a failed
+     * encryption could leave other credentials unencrypted. Encrypts such leftovers once
+     * encryption works; until then the check runs again on the next admin request.
+     */
+    public static function encrypt_plain_leftovers(): void {
+        if ( get_option( 'sosharu_plain_checked' ) === '1' || ! Sosharu_Crypto::available() ) return;
+        foreach ( self::platforms() as $platform ) {
+            foreach ( $platform['fields'] as $field => $def ) {
+                if ( 'secret' !== $def['type'] || Sosharu_Secrets::handles( $field ) ) continue;
+                $raw = get_option( 'sosharu_' . $field, '' );
+                if ( is_string( $raw ) && '' !== trim( $raw ) && ! Sosharu_Crypto::is_encrypted( $raw ) ) {
+                    $encrypted = Sosharu_Crypto::encrypt( $raw );
+                    if ( null === $encrypted ) return; // try again later
+                    update_option( 'sosharu_' . $field, $encrypted, false );
+                }
+            }
+        }
+        update_option( 'sosharu_plain_checked', '1', false );
+    }
+
+    /** Credentials that are stored in plain text in the database (should be none). */
+    public static function plain_secrets(): array {
+        $plain = array();
+        foreach ( self::platforms() as $platform ) {
+            foreach ( $platform['fields'] as $field => $def ) {
+                if ( 'secret' !== $def['type'] || Sosharu_Secrets::handles( $field ) ) continue;
+                $raw = get_option( 'sosharu_' . $field, '' );
+                if ( is_string( $raw ) && '' !== trim( $raw ) && ! Sosharu_Crypto::is_encrypted( $raw ) ) {
+                    $plain[] = $field;
+                }
+            }
+        }
+        return $plain;
     }
 
     public static function has_secret( string $key ): bool {
