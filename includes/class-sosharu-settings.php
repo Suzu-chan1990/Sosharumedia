@@ -204,7 +204,7 @@ class Sosharu_Settings {
             'misskey'   => array(
                 'name'     => 'Misskey',
                 'job'      => 'misskey',
-                'text'     => 'micro',
+                'text'     => 'macro',
                 'buffer'   => 5,
                 'group'    => 'micro',
                 'color'    => '#86b300',

@@ -4,7 +4,7 @@ Tags: social media, auto post, bluesky, mastodon, threads
 Requires at least: 7.2
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 1.1.2
+Stable tag: 1.1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -76,7 +76,7 @@ The instance you enter (for example `mastodon.social`). Uploads the image and cr
 
 = Misskey =
 
-The instance you enter (for example `misskey.io`). Uploads the image to the Drive of your account and creates the note with your access token. The terms and the privacy policy of that instance apply; you find them on the instance's "About" page.
+The instance you enter (for example `misskey.io`). Uploads the image to the Drive of your account and creates the note (title, link and post text) with your access token. The terms and the privacy policy of that instance apply; you find them on the instance's "About" page.
 
 = X (Twitter) =
 
@@ -171,6 +171,9 @@ Uninstalling (deleting) the plugin removes the queue table, all settings and cre
 
 == Changelog ==
 
+= 1.1.3 =
+* Changed: Misskey gets the long text automatically (title, link and post text, like Facebook and Instagram). The editor field stays empty and is only used when you enter your own text.
+
 = 1.1.2 =
 * New: Misskey (any instance): note with image, own text per post, works with the secrets file.
 
@@ -204,6 +207,9 @@ Uninstalling (deleting) the plugin removes the queue table, all settings and cre
 * Fixed: Facebook/Threads tokens refreshed by the publisher were stored in the wrong place.
 
 == Upgrade Notice ==
+
+= 1.1.3 =
+Misskey posts the full text automatically.
 
 = 1.1.2 =
 New channel: Misskey.

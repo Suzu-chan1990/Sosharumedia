@@ -132,6 +132,17 @@ class Sosharu_Post {
         );
     }
 
+    /** True when $text is only the "title, blank line, link" that the editor box used to prefill. */
+    private static function is_old_prefill( WP_Post $post, string $text ): bool {
+        if ( $text === '' ) return false;
+        $text  = str_replace( "\r\n", "\n", trim( $text ) );
+        $title = self::title( $post );
+        foreach ( array_filter( array( (string) get_post_meta( $post->ID, '_cached_hydro_url', true ), (string) get_permalink( $post->ID ) ) ) as $link ) {
+            if ( $text === $title . "\n\n" . $link ) return true;
+        }
+        return false;
+    }
+
     /** Adds one job per enabled platform. Returns the number of new jobs. */
     public static function queue( WP_Post $post ): int {
         $link  = self::link( $post->ID );
@@ -147,7 +158,10 @@ class Sosharu_Post {
         foreach ( Sosharu_Settings::platforms() as $key => $platform ) {
             if ( ! Sosharu_Settings::enabled( $key ) ) continue;
             $override = (string) get_post_meta( $post->ID, '_sosharu_override_' . $key, true );
-            $text     = $override !== '' ? $override : $texts[ $platform['text'] ];
+            if ( 'misskey' === $key && self::is_old_prefill( $post, $override ) ) {
+                $override = ''; // 1.1.2 prefilled "title + link": not a text the user wrote
+            }
+            $text = $override !== '' ? $override : $texts[ $platform['text'] ];
             if ( Sosharu_Queue::add( $post->ID, $platform['job'], $text, $media, (int) $platform['buffer'] ) ) {
                 $added++;
             }

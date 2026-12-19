@@ -94,8 +94,8 @@ The queue is processed by one of:
 
 Each platform uses one of two default texts:
 
-- **Long** (Facebook, Instagram, Discord, Telegram, TikTok, Pinterest, Tumblr): `Title - link`, blank line, post text (max. 2,100 characters). The first line of the post is dropped when it repeats the title.
-- **Short** (Threads, Bluesky, Mastodon, Misskey, X, Reddit): title, blank line, link.
+- **Long** (Facebook, Instagram, Misskey, Discord, Telegram, TikTok, Pinterest, Tumblr): `Title - link`, blank line, post text (max. 2,100 characters). The first line of the post is dropped when it repeats the title.
+- **Short** (Threads, Bluesky, Mastodon, X, Reddit): title, blank line, link.
 
 In the editor, the Sōsharumedia box has an optional text per active platform. The link is the Hydro short link when Hydro Shortlinks is active, otherwise the permalink. Jobs queued before the short link existed get it at send time.
 

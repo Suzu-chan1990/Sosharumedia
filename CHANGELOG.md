@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.1.3]
+
+### Changed
+- Misskey uses the long text automatically (title, link, post text), like Facebook and Instagram. The per-post field in the editor stays empty and only replaces the text when you fill it in.
+
 ## [1.1.2]
 
 ### Added
